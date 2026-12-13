@@ -44,6 +44,8 @@ interface KeygenCreateResponse {
   errors?: Array<{ title: string; detail: string }>;
 }
 
+const LICENSE_RESEND_URL = "https://beatmist.com/license-resend";
+
 export const FROM_EMAIL = "BeatMist <noreply@beatmist.com>";
 
 export const errorName = (err: unknown): string =>
@@ -136,6 +138,11 @@ const licenseEmailBody = (email: string, licenseKeys: string[]): string =>
     "3. 上記のキーを貼り付けて「アクティベート」をクリック",
     "",
     "1つのライセンスキーで最大3台のPCにアクティベートできます。",
+    "",
+    "--- キーをなくしたとき ---",
+    "",
+    "次のページで購入時のメールアドレスを入力すると、キーをこのアドレスへ再送します。",
+    LICENSE_RESEND_URL,
     "",
     "ご不明な点がございましたら、お気軽にお問い合わせください。",
     "https://beatmist.com/#contact",

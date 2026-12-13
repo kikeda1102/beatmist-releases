@@ -210,7 +210,7 @@ function SuccessContent() {
             <ErrorDetail>{error}</ErrorDetail>
             {expired && (
               <ErrorDetail>
-                <HomeLink href="/#license-resend">
+                <HomeLink href="/license-resend">
                   {t("ライセンスキーの再送フォーム")}
                 </HomeLink>
               </ErrorDetail>

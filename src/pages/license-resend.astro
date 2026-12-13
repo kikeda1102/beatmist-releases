@@ -1,0 +1,13 @@
+---
+import Layout from "../layouts/Layout.astro";
+import LicenseResend from "../components/LicenseResend";
+import { site } from "../data/content";
+---
+
+<Layout
+  title={`${site.name} - License Key Resend`}
+  description="Resend your BeatMist Pro license key"
+  noindex
+>
+  <LicenseResend client:only="react" />
+</Layout>

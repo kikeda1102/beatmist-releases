@@ -133,6 +133,7 @@ assert.ok(admin);
 assert.ok(admin.text.includes("https://dashboard.stripe.com/test/payments/pi_1"));
 for (const secret of [BUYER, "KEY-1", "cs_1"]) assert.ok(!admin.text.includes(secret));
 assert.ok(!logs.join("\n").includes(BUYER), "ログに購入者のメールアドレスが出ている");
+assert.ok(state.mails.find((m) => m.to === BUYER)?.text.includes("https://beatmist.com/license-resend"));
 console.log("ok: 新規発行");
 
 // 60 分以内は再取得でき、超えると 410
@@ -164,6 +165,7 @@ r = await resend(BUYER);
 assert.deepEqual(r, { status: 200, body: { ok: true } });
 const sent = state.mails.find((m) => m.to === BUYER);
 assert.ok(sent?.text.includes("KEY-1"));
+assert.ok(sent?.text.includes("https://beatmist.com/license-resend"));
 assert.ok(state.listQueries[0].includes(`customer_details[email]=${BUYER}`));
 const unknown = await resend("nobody@example.com", "2.2.2.2");
 assert.deepEqual(unknown, { status: 200, body: { ok: true } });

@@ -1,19 +1,35 @@
-import { type FormEvent, useState } from "react";
+import { type FormEvent, useEffect, useState } from "react";
 import styled from "styled-components";
-import { colors, fonts, media, spacing } from "../styles/theme";
+import { colors, fonts, media } from "../styles/theme";
 import { licenseResend } from "../data/content";
-import { useTranslation } from "../i18n";
+import { TranslationProvider, useTranslation } from "../i18n";
 import { postLicenseResend } from "../lib/licenseResendApi";
 import { contactFormSchema } from "../lib/validations/contact";
 
-const Section = styled.section`
-  padding: ${spacing.sectionPadding} 1.5rem;
+const Page = styled.main`
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
   background-color: ${colors.bgPrimary};
 `;
 
 const Container = styled.div`
-  max-width: 640px;
-  margin: 0 auto;
+  background-color: ${colors.bgCard};
+  border: 1px solid ${colors.border};
+  border-radius: 1rem;
+  padding: 2.5rem;
+  max-width: 520px;
+  width: 100%;
+`;
+
+const HomeLink = styled.a`
+  display: block;
+  margin-top: 2rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: ${colors.textMuted};
 `;
 
 const SectionTitle = styled.h2`
@@ -100,12 +116,17 @@ const SubmitButton = styled.button`
 
 type Status = "idle" | "submitting" | "success" | "error";
 
-export default function LicenseResend() {
-  const { t } = useTranslation();
+const LicenseResendContent = () => {
+  const { t, setLocale } = useTranslation();
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState<string | null>(null);
   const [validationError, setValidationError] = useState<string | null>(null);
+
+  // このページには言語の切り替えがないため、ブラウザの言語が日本語以外なら英語で表示する
+  useEffect(() => {
+    if (!navigator.language.toLowerCase().startsWith("ja")) setLocale("en");
+  }, [setLocale]);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -138,7 +159,7 @@ export default function LicenseResend() {
   };
 
   return (
-    <Section id="license-resend">
+    <Page>
       <Container>
         <SectionTitle>{t(licenseResend.title)}</SectionTitle>
         <IntroText>{t(licenseResend.description)}</IntroText>
@@ -166,7 +187,16 @@ export default function LicenseResend() {
             {status === "submitting" ? t(licenseResend.submitting) : t(licenseResend.submit)}
           </SubmitButton>
         </Form>
+        <HomeLink href="/">&larr; {t("ホームに戻る")}</HomeLink>
       </Container>
-    </Section>
+    </Page>
+  );
+}
+
+export default function LicenseResend() {
+  return (
+    <TranslationProvider>
+      <LicenseResendContent />
+    </TranslationProvider>
   );
 }

@@ -10,7 +10,6 @@ import Download from "./Download";
 import ReleaseNotes from "./ReleaseNotes";
 import Pricing from "./Pricing";
 import Faq from "./Faq";
-import LicenseResend from "./LicenseResend";
 import Contact from "./Contact";
 import Footer from "./Footer";
 
@@ -65,7 +64,6 @@ export default function App() {
         <Download />
         <Faq />
         <ReleaseNotes />
-        <LicenseResend />
         <Contact />
       </main>
       <Footer />
