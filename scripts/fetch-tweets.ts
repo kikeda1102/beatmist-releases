@@ -1,9 +1,23 @@
 import { getTweet } from "react-tweet/api";
-import { writeFileSync } from "fs";
+import { mkdirSync, writeFileSync } from "fs";
 import { resolve } from "path";
 import { userVoices } from "../src/data/content";
 
 const TWEET_IDS = userVoices.map((v) => v.id);
+
+const AVATAR_DIR = resolve(import.meta.dirname, "../public/images/avatars");
+const AVATAR_PUBLIC_PATH = "/images/avatars";
+
+// X の画像 URL はアイコンを変えられると 404 になるため、取得時に手元へ保存して、その画像を表示する
+const saveAvatar = async (screenName: string, imageUrl: string): Promise<string> => {
+  const res = await fetch(imageUrl.replace("_normal.", "_400x400."));
+  if (!res.ok) {
+    throw new Error(`Failed to download avatar of @${screenName}: ${res.status}`);
+  }
+  mkdirSync(AVATAR_DIR, { recursive: true });
+  writeFileSync(`${AVATAR_DIR}/${screenName}.jpg`, Buffer.from(await res.arrayBuffer()));
+  return `${AVATAR_PUBLIC_PATH}/${screenName}.jpg`;
+};
 
 interface CachedQuotedTweet {
   id_str: string;
@@ -70,7 +84,10 @@ async function main() {
       user: {
         name: tweet.user.name,
         screen_name: tweet.user.screen_name,
-        profile_image_url_https: tweet.user.profile_image_url_https,
+        profile_image_url_https: await saveAvatar(
+          tweet.user.screen_name,
+          tweet.user.profile_image_url_https,
+        ),
         is_blue_verified: tweet.user.is_blue_verified,
       },
     };
@@ -103,7 +120,10 @@ async function main() {
         user: {
           name: qt.user.name,
           screen_name: qt.user.screen_name,
-          profile_image_url_https: qt.user.profile_image_url_https,
+          profile_image_url_https: await saveAvatar(
+            qt.user.screen_name,
+            qt.user.profile_image_url_https,
+          ),
         },
       };
 
