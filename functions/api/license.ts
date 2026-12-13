@@ -1,20 +1,6 @@
+import type { Env } from "../lib/env";
 import { sendEmail } from "../lib/sendEmail";
-
-interface Env {
-  STRIPE_SECRET_KEY: string;
-  KEYGEN_ACCOUNT_ID: string;
-  KEYGEN_POLICY_ID: string;
-  KEYGEN_API_TOKEN: string;
-  RESEND_API_KEY: string;
-  CONTACT_TO_EMAIL: string;
-}
-
-interface StripeSession {
-  payment_status: string;
-  customer_details?: {
-    email?: string;
-  };
-}
+import type { StripeSession } from "../lib/stripe";
 
 interface KeygenLicense {
   attributes: {
@@ -73,6 +59,14 @@ export async function onRequestGet({
   if (session.payment_status !== "paid") {
     return Response.json(
       { error: "Invalid or unpaid session" },
+      { status: 400 }
+    );
+  }
+
+  // 更新の支払いのセッションから新しいライセンスを作れないようにする
+  if (session.payment_link !== env.STRIPE_PURCHASE_PAYMENT_LINK_ID) {
+    return Response.json(
+      { error: "This session is not a license purchase" },
       { status: 400 }
     );
   }

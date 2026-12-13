@@ -1,52 +1,18 @@
 import { useState, useEffect } from "react";
 import styled from "styled-components";
 import { colors, fonts, media } from "../styles/theme";
+import {
+  Page,
+  Card,
+  Logo,
+  Title,
+  Subtitle,
+  HomeLink,
+  StatusText,
+  ErrorText,
+  ErrorDetail,
+} from "./shared/CardPage";
 import { TranslationProvider, useTranslation } from "../i18n";
-
-const Page = styled.div`
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2rem 1rem;
-  background-color: ${colors.bgPrimary};
-`;
-
-const Card = styled.div`
-  background-color: ${colors.bgCard};
-  border: 1px solid ${colors.border};
-  border-radius: 1rem;
-  padding: 2.5rem;
-  max-width: 520px;
-  width: 100%;
-  text-align: center;
-`;
-
-const Logo = styled.h1`
-  font-family: ${fonts.heading};
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: ${colors.textPrimary};
-  margin-bottom: 2rem;
-`;
-
-const Title = styled.h2`
-  font-family: ${fonts.heading};
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: ${colors.textPrimary};
-  margin-bottom: 0.5rem;
-
-  ${media.md} {
-    font-size: 1.75rem;
-  }
-`;
-
-const Subtitle = styled.p`
-  font-size: 1rem;
-  color: ${colors.textSecondary};
-  margin-bottom: 2rem;
-`;
 
 const KeyLabel = styled.p`
   font-size: 0.875rem;
@@ -112,34 +78,6 @@ const Steps = styled.ol`
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-`;
-
-const HomeLink = styled.a`
-  font-size: 0.875rem;
-  color: ${colors.textMuted};
-  text-decoration: none;
-
-  &:hover {
-    color: ${colors.textPrimary};
-  }
-`;
-
-const StatusText = styled.p`
-  font-size: 1rem;
-  color: ${colors.textSecondary};
-  padding: 2rem 0;
-`;
-
-const ErrorText = styled.p`
-  font-size: 1rem;
-  color: ${colors.accent};
-  padding: 2rem 0;
-`;
-
-const ErrorDetail = styled.p`
-  font-size: 0.875rem;
-  color: ${colors.textMuted};
-  margin-top: 1rem;
 `;
 
 interface LicenseResponse {
@@ -214,7 +152,9 @@ function SuccessContent() {
         {licenseKey && (
           <>
             <Title>{t("購入完了")}</Title>
-            <Subtitle>{t("BeatMist Pro をご購入いただきありがとうございます。")}</Subtitle>
+            <Subtitle>
+              {t("BeatMist Pro をご購入いただきありがとうございます。")}
+            </Subtitle>
 
             <KeyLabel>{t("ライセンスキー")}</KeyLabel>
             <KeyBox>
@@ -224,7 +164,9 @@ function SuccessContent() {
               </CopyButton>
             </KeyBox>
             <Warning>
-              {t("このキーを保存してください。BeatMist Pro のアクティベーションに必要です。")}
+              {t(
+                "このキーを保存してください。BeatMist Pro のアクティベーションに必要です。",
+              )}
             </Warning>
 
             <Steps>

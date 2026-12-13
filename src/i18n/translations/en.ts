@@ -88,7 +88,8 @@ const en: Record<string, string> = {
     "rekordbox playlist & MyTag batch editing",
   rekordbox互換: "rekordbox compatible",
   優先サポート: "Priority support",
-  "買い切り。今後のアップデートも追加料金なし": "One-time purchase. All future updates included at no extra cost",
+  "買い切り。今後のアップデートも追加料金なし":
+    "One-time purchase. All future updates included at no extra cost",
   全機能解放: "Full Unlock",
   "Freeプランですべての基本機能をお使いいただけます。\nProライセンスではプレイリスト・マイタグの一括編集など全機能が解放されます。\n買い切りのため、将来のアップデートもすべて無料で受けることができます。":
     "All essential features are available with the Free plan.\nThe Pro license unlocks everything, including playlist & MyTag batch editing.\nIt's a one-time purchase — all future updates are included for free.",
@@ -703,6 +704,38 @@ const en: Record<string, string> = {
 
   // docs shared
   ドキュメント一覧に戻る: "Back to Docs",
+
+  // renewal
+  "Pro の更新": "Renew Pro",
+  "更新すると、Pro の更新期限が 1 年延びます。期限のあとに追加される Pro の機能を使えます。":
+    "Renewing extends your Pro update period by one year. You can use the Pro features added after your current period ends.",
+  "確認中...": "Checking...",
+  現在の更新期限: "Current update period ends",
+  お支払いへ進む: "Continue to payment",
+  次へ: "Next",
+  "このライセンスキーは見つかりませんでした。キーを確かめて、もう一度入力してください。":
+    "This license key was not found. Check the key and try again.",
+  "このライセンスに更新の期限はありません。更新は必要ありません。":
+    "This license has no update period. You do not need to renew.",
+  "通信に失敗しました。しばらくしてから、もう一度お試しください。":
+    "The request failed. Please try again in a little while.",
+  "お困りの場合は、こちらまでご連絡ください：":
+    "If you need help, please contact us:",
+  更新完了: "Renewal complete",
+  "Pro の更新期限を延長しました。": "Your Pro update period has been extended.",
+  新しい更新期限: "New update period ends",
+  "ライセンスキーは今までと同じです。アプリを開くと、自動で反映されます。":
+    "Your license key is unchanged. The app picks up the new period automatically.",
+  お支払いありがとうございます: "Thank you for your payment",
+  "更新を行うライセンスキーを入力してください。":
+    "Enter the license key you want to renew.",
+  更新する: "Renew",
+  "このライセンスに更新の期限はありません。お支払いについては、お問い合わせください。":
+    "This license has no update period. Please contact us about your payment.",
+  "お支払いを確認できませんでした。お問い合わせください。":
+    "We could not confirm your payment. Please contact us.",
+  "更新に失敗しました。お支払いは完了しているため、お問い合わせください。":
+    "The renewal failed. Your payment went through, so please contact us.",
 };
 
 export default en;
