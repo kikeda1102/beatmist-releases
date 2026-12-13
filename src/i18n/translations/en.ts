@@ -81,7 +81,7 @@ const en: Record<string, string> = {
   "楽曲メタデータの閲覧、編集": "Track metadata viewing & editing",
   "波形プレビュー、試聴": "Waveform preview & audition",
   "買い切り（1 年分の更新付き）":
-    "One-time purchase (includes one year of updates)",
+    "One-time purchase (1 year of updates)",
   "Freeプランの全機能に加え、以下の機能が利用可能に":
     "All Free plan features, plus:",
   ファイル数無制限での一括フォーマット変換: "Batch convert unlimited tracks",

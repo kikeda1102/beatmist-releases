@@ -113,11 +113,13 @@ const DiscountBadge = styled.span`
   vertical-align: middle;
 `;
 
+// 価格の横に置くと注記が途中で折り返されるため、価格の下の行に置く
 const PriceNote = styled.span`
+  display: block;
   font-size: 1rem;
   font-weight: 400;
   color: ${colors.textSecondary};
-  margin-left: 0.5rem;
+  margin-top: 0.25rem;
 `;
 
 const TierDescription = styled.p<{ $highlighted?: boolean }>`
