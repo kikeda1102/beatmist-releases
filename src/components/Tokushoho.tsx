@@ -1,5 +1,6 @@
 import styled from "styled-components";
 import { colors, fonts, media, spacing } from "../styles/theme";
+import { keepNumberWithUnit } from "../i18n";
 
 const Page = styled.div`
   min-height: 100vh;
@@ -103,8 +104,9 @@ export default function Tokushoho() {
               <Data>
                 各商品ページに記載の価格（税込）
                 <br />
-                Pro の更新: 1 年ごとに 1,980
-                円（税込）。更新するかどうかは任意です。
+                {keepNumberWithUnit(
+                  "Pro の更新: 1 年ごとに 1,980 円（税込）。更新するかどうかは任意です。",
+                )}
               </Data>
             </Row>
             <Row>
