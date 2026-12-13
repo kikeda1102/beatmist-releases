@@ -80,7 +80,7 @@ const en: Record<string, string> = {
   楽曲ファイル100曲まで一括変換: "Batch convert up to 100 tracks",
   "楽曲メタデータの閲覧、編集": "Track metadata viewing & editing",
   "波形プレビュー、試聴": "Waveform preview & audition",
-  買い切り: "One-time purchase",
+  "買い切り・更新は年 ¥1,980": "One-time purchase · renewal ¥1,980 per year",
   "Freeプランの全機能に加え、以下の機能が利用可能に":
     "All Free plan features, plus:",
   ファイル数無制限での一括フォーマット変換: "Batch convert unlimited tracks",
@@ -88,11 +88,11 @@ const en: Record<string, string> = {
     "rekordbox playlist & MyTag batch editing",
   rekordbox互換: "rekordbox compatible",
   優先サポート: "Priority support",
-  "買い切り。今後のアップデートも追加料金なし":
-    "One-time purchase. All future updates included at no extra cost",
+  "1 年分の更新付きです。期限が切れても、それまでの Pro の機能は使い続けられます":
+    "Includes one year of updates. If your period ends, the Pro features you already have keep working",
   全機能解放: "Full Unlock",
-  "Freeプランですべての基本機能をお使いいただけます。\nProライセンスではプレイリスト・マイタグの一括編集など全機能が解放されます。\n買い切りのため、将来のアップデートもすべて無料で受けることができます。":
-    "All essential features are available with the Free plan.\nThe Pro license unlocks everything, including playlist & MyTag batch editing.\nIt's a one-time purchase — all future updates are included for free.",
+  "Freeプランですべての基本機能をお使いいただけます。\nProライセンスではプレイリスト・マイタグの一括編集など全機能が解放されます。\n買い切りで、1 年分の更新が付きます。更新は年 ¥1,980 で、任意です。":
+    "All essential features are available with the Free plan.\nThe Pro license unlocks everything, including playlist & MyTag batch editing.\nIt's a one-time purchase that includes one year of updates. Renewal is ¥1,980 per year and optional.",
   無料で始める: "Get Started Free",
   ライセンスを購入: "Buy License",
   "ベータ版期間中は 20% OFF": "Beta 20% OFF",

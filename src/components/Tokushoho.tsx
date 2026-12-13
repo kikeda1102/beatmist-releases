@@ -100,7 +100,12 @@ export default function Tokushoho() {
             </Row>
             <Row>
               <Header>販売価格</Header>
-              <Data>各商品ページに記載の価格（税込）</Data>
+              <Data>
+                各商品ページに記載の価格（税込）
+                <br />
+                Pro の更新: 1 年ごとに 1,980
+                円（税込）。更新するかどうかは任意です。
+              </Data>
             </Row>
             <Row>
               <Header>商品代金以外の必要料金</Header>

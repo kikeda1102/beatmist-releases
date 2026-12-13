@@ -247,7 +247,7 @@ interface PricingTier {
 export const pricing = {
   title: "料金プラン",
   description:
-    "Freeプランですべての基本機能をお使いいただけます。\nProライセンスではプレイリスト・マイタグの一括編集など全機能が解放されます。\n買い切りのため、将来のアップデートもすべて無料で受けることができます。",
+    "Freeプランですべての基本機能をお使いいただけます。\nProライセンスではプレイリスト・マイタグの一括編集など全機能が解放されます。\n買い切りで、1 年分の更新が付きます。更新は年 ¥1,980 で、任意です。",
 } as const;
 
 export const pricingTiers: readonly PricingTier[] = [
@@ -270,13 +270,13 @@ export const pricingTiers: readonly PricingTier[] = [
     name: "Pro",
     price: "¥3,980",
     originalPrice: "¥4,980",
-    priceNote: "買い切り",
+    priceNote: "買い切り・更新は年 ¥1,980",
     description: "Freeプランの全機能に加え、以下の機能が利用可能に",
     features: [
       "ファイル数無制限での一括フォーマット変換",
       "rekordboxプレイリスト・マイタグの一括編集",
       "優先サポート",
-      "買い切り。今後のアップデートも追加料金なし",
+      "1 年分の更新付きです。期限が切れても、それまでの Pro の機能は使い続けられます",
     ],
     recommended: true,
     cta: {
