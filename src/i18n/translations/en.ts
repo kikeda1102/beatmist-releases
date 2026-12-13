@@ -149,6 +149,8 @@ const en: Record<string, string> = {
   // success page
   無効なセッションです: "Invalid session",
   ライセンスキーの取得に失敗しました: "Failed to retrieve license key",
+  "キーの表示期限を過ぎました。購入時にお送りしたメールに記載のキーをご利用ください":
+    "The display period for the key has expired. Please use the key in the email we sent you at purchase.",
   ネットワークエラーが発生しました: "A network error occurred",
   エラーが発生しました: "An error occurred",
   "問題が解決しない場合は、こちらまでご連絡ください：":

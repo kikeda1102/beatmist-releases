@@ -165,10 +165,17 @@ function SuccessContent() {
     }
 
     fetch(`/api/license?session_id=${encodeURIComponent(sessionId)}`)
-      .then((res) => res.json() as Promise<LicenseResponse>)
-      .then((data) => {
+      .then(async (res) => ({
+        status: res.status,
+        data: (await res.json()) as LicenseResponse,
+      }))
+      .then(({ status, data }) => {
         if (data.licenseKey) {
           setLicenseKey(data.licenseKey);
+        } else if (status === 410) {
+          setError(t(
+            "キーの表示期限を過ぎました。購入時にお送りしたメールに記載のキーをご利用ください",
+          ));
         } else {
           setError(data.error ?? t("ライセンスキーの取得に失敗しました"));
         }

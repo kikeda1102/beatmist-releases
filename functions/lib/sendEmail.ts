@@ -21,8 +21,11 @@ export async function sendEmail(
   });
 
   if (!res.ok) {
-    const errorBody = await res.text();
-    console.error("[Email] Resend API error:", res.status, errorBody);
+    // エラー本文には宛先のメールアドレスが入りうるため、ステータスと種類だけを残す
+    const errorBody: { name?: string } = await res
+      .json<{ name?: string }>()
+      .catch(() => ({}));
+    console.error("[Email] Resend API error:", res.status, errorBody.name);
   }
 
   return res.ok;

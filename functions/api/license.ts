@@ -7,18 +7,32 @@ interface Env {
   KEYGEN_API_TOKEN: string;
   RESEND_API_KEY: string;
   CONTACT_TO_EMAIL: string;
+  STRIPE_PRODUCT_ID?: string;
 }
+
+// 成功ページへ遷移した直後の取得を想定した期限。URL が履歴やログに残っても、あとからキーを引けないようにする
+const LICENSE_REVEAL_WINDOW_MS = 30 * 60 * 1000;
 
 interface StripeSession {
   payment_status: string;
+  customer: string | null;
+  payment_intent: string | null;
   customer_details?: {
     email?: string;
   };
+  line_items?: {
+    data: Array<{ price?: { product?: string } | null }>;
+  };
+}
+
+interface StripeErrorBody {
+  error?: { type?: string; code?: string };
 }
 
 interface KeygenLicense {
   attributes: {
     key: string;
+    created?: string;
   };
 }
 
@@ -30,6 +44,9 @@ interface KeygenCreateResponse {
   data?: KeygenLicense;
   errors?: Array<{ title: string; detail: string }>;
 }
+
+const errorName = (err: unknown): string =>
+  err instanceof Error ? err.name : "UnknownError";
 
 export async function onRequestGet({
   request,
@@ -51,7 +68,7 @@ export async function onRequestGet({
   }
 
   const stripeRes = await fetch(
-    `https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(sessionId)}`,
+    `https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(sessionId)}?expand[]=line_items`,
     {
       headers: {
         Authorization: `Bearer ${env.STRIPE_SECRET_KEY}`,
@@ -60,8 +77,16 @@ export async function onRequestGet({
   );
 
   if (!stripeRes.ok) {
-    const stripeError = await stripeRes.text();
-    console.error("Stripe API error:", stripeRes.status, stripeError);
+    // エラー本文には購入者の情報が入りうるため、ステータスと種類だけを残す
+    const stripeError: StripeErrorBody = await stripeRes
+      .json<StripeErrorBody>()
+      .catch(() => ({}));
+    console.error(
+      "Stripe API error:",
+      stripeRes.status,
+      stripeError.error?.type,
+      stripeError.error?.code,
+    );
     return Response.json(
       { error: "Invalid session", detail: `Stripe returned ${stripeRes.status}` },
       { status: 400 }
@@ -75,6 +100,17 @@ export async function onRequestGet({
       { error: "Invalid or unpaid session" },
       { status: 400 }
     );
+  }
+
+  if (!env.STRIPE_PRODUCT_ID) {
+    console.error("[License] STRIPE_PRODUCT_ID is not configured");
+    return Response.json({ error: "Server misconfigured" }, { status: 500 });
+  }
+  const isProPurchase = session.line_items?.data.some(
+    (item) => item.price?.product === env.STRIPE_PRODUCT_ID,
+  );
+  if (!isProPurchase) {
+    return Response.json({ error: "Not a BeatMist Pro purchase" }, { status: 400 });
   }
 
   const email = session.customer_details?.email;
@@ -96,10 +132,16 @@ export async function onRequestGet({
   );
   const searchData: KeygenListResponse = await searchRes.json();
 
-  if (searchData.data && searchData.data.length > 0) {
-    return Response.json({
-      licenseKey: searchData.data[0].attributes.key,
-    });
+  const existing = searchData.data?.[0];
+  if (existing) {
+    const issuedAt = Date.parse(existing.attributes.created ?? "");
+    if (
+      Number.isNaN(issuedAt) ||
+      Date.now() - issuedAt > LICENSE_REVEAL_WINDOW_MS
+    ) {
+      return Response.json({ error: "License reveal window expired" }, { status: 410 });
+    }
+    return Response.json({ licenseKey: existing.attributes.key });
   }
 
   const createRes = await fetch(
@@ -115,8 +157,11 @@ export async function onRequestGet({
           type: "licenses",
           attributes: {
             metadata: {
-              email,
               stripeSessionId: sessionId,
+              ...(session.customer ? { stripeCustomerId: session.customer } : {}),
+              ...(session.payment_intent
+                ? { stripePaymentIntentId: session.payment_intent }
+                : {}),
             },
           },
           relationships: {
@@ -178,7 +223,7 @@ export async function onRequestGet({
           ].join("\n"),
         );
       } catch (err) {
-        console.error("[License] Failed to send customer email:", err);
+        console.error("[License] Failed to send customer email:", errorName(err));
       }
 
       try {
@@ -190,14 +235,11 @@ export async function onRequestGet({
           [
             "新しい BeatMist Pro ライセンスが購入されました。",
             "",
-            `メール: ${email}`,
-            `Stripe Session ID: ${sessionId}`,
-            `ライセンスキー: ${licenseKey}`,
+            `Stripe PaymentIntent ID: ${session.payment_intent ?? "なし"}`,
           ].join("\n"),
-          email,
         );
       } catch (err) {
-        console.error("[License] Failed to send admin notification:", err);
+        console.error("[License] Failed to send admin notification:", errorName(err));
       }
     })(),
   );
