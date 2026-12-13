@@ -321,6 +321,23 @@ export const contact = {
   },
 } as const;
 
+export const licenseResend = {
+  title: "ライセンスキーの再送",
+  description:
+    "BeatMist Pro のライセンスキーを紛失した場合は、購入時のメールアドレスを入力してください。そのアドレス宛てに、ライセンスキーをメールでお送りします。",
+  emailLabel: "購入時のメールアドレス",
+  submit: "再送する",
+  submitting: "送信中...",
+  // 購入の有無がわからないよう、アドレスが見つからない場合も同じ表示にする
+  success:
+    "ご入力のアドレスで購入履歴が確認できた場合は、{email} 宛てにライセンスキーをお送りしました。\nメールが届かない場合は、迷惑メールのフォルダをご確認ください。",
+  tooManyRequests:
+    "再送の回数の上限に達しました。しばらく経ってからもう一度お試しください。",
+  error:
+    "送信に失敗しました。お手数ですが、しばらく経ってからもう一度お試しください。",
+  invalidEmail: "有効なメールアドレスを入力してください",
+} as const;
+
 export const footer = {
   product: [
     { label: "機能", href: "/#features" },

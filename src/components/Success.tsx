@@ -152,6 +152,7 @@ function SuccessContent() {
   const [licenseKey, setLicenseKey] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [expired, setExpired] = useState(false);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -173,8 +174,9 @@ function SuccessContent() {
         if (data.licenseKey) {
           setLicenseKey(data.licenseKey);
         } else if (status === 410) {
+          setExpired(true);
           setError(t(
-            "キーの表示期限を過ぎました。購入時にお送りしたメールに記載のキーをご利用ください",
+            "キーの表示期限を過ぎました。購入時にお送りしたメールのキーをご利用いただくか、下のリンクのフォームからキーの再送をご依頼ください",
           ));
         } else {
           setError(data.error ?? t("ライセンスキーの取得に失敗しました"));
@@ -206,6 +208,13 @@ function SuccessContent() {
           <>
             <ErrorText>{t("エラーが発生しました")}</ErrorText>
             <ErrorDetail>{error}</ErrorDetail>
+            {expired && (
+              <ErrorDetail>
+                <HomeLink href="/#license-resend">
+                  {t("ライセンスキーの再送フォーム")}
+                </HomeLink>
+              </ErrorDetail>
+            )}
             <ErrorDetail style={{ marginTop: "1rem" }}>
               {t("問題が解決しない場合は、こちらまでご連絡ください：")}{" "}
               <HomeLink href="mailto:purocura@gmail.com">

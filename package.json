@@ -12,6 +12,7 @@
     "build": "astro build",
     "preview": "wrangler pages dev dist",
     "astro": "astro",
+    "verify:license": "tsx scripts/verify-license-api.ts",
     "check:i18n": "tsx scripts/check-translations.ts",
     "prepare": "husky"
   },
