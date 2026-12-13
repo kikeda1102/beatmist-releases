@@ -4,9 +4,11 @@ import { site } from "../data/content";
 interface Props {
   title: string;
   description: string;
+  // 検索結果に出したくないページ（購入者だけが使うページなど）で指定する
+  noindex?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, noindex = false } = Astro.props;
 const pageTitle = import.meta.env.DEV ? `[DEV] ${title}` : title;
 const buildDate = new Date().toLocaleDateString("ja-JP", {
   year: "numeric",
@@ -31,6 +33,7 @@ const ogImageUrl = new URL(site.ogImage, site.url).href;
       imagesizes="100vw"
       fetchpriority="high"
     />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
     <meta property="og:title" content={title} />

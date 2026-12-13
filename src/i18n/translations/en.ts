@@ -148,9 +148,23 @@ const en: Record<string, string> = {
   "不具合のご報告の際は、ご利用のOS（Windows / macOS）とバージョン、BeatMistのバージョンもあわせてご記載ください。エラーの様子がわかるスクリーンショットや動画を共有いただけると、よりスムーズにサポートさせていただくことができます。":
     "When reporting a bug, please include your OS (Windows / macOS) and version, and your BeatMist version. Sharing screenshots or videos of the error helps us provide faster support.",
 
+  // license resend
+  ライセンスキーの再送: "Resend Your License Key",
+  "BeatMist Pro のライセンスキーを紛失した場合は、購入時のメールアドレスを入力してください。そのアドレス宛てに、ライセンスキーをメールでお送りします。":
+    "If you have lost your BeatMist Pro license key, enter the email address you used at purchase. We will email the key to that address.",
+  購入時のメールアドレス: "Email address used at purchase",
+  再送する: "Resend",
+  "ご入力のアドレスで購入履歴が確認できた場合は、{email} 宛てにライセンスキーをお送りしました。\nメールが届かない場合は、迷惑メールのフォルダをご確認ください。":
+    "If a purchase was found for this address, we have sent the license key to {email}.\nIf you do not receive it, please check your spam folder.",
+  "再送の回数の上限に達しました。しばらく経ってからもう一度お試しください。":
+    "You have reached the resend limit. Please try again later.",
+
   // success page
   無効なセッションです: "Invalid session",
   ライセンスキーの取得に失敗しました: "Failed to retrieve license key",
+  "キーの表示期限を過ぎました。購入時にお送りしたメールのキーをご利用いただくか、下のリンクのフォームからキーの再送をご依頼ください":
+    "The display period for the key has expired. Please use the key in the email we sent you at purchase, or request a resend using the form linked below.",
+  ライセンスキーの再送フォーム: "License key resend form",
   ネットワークエラーが発生しました: "A network error occurred",
   エラーが発生しました: "An error occurred",
   "問題が解決しない場合は、こちらまでご連絡ください：":

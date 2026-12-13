@@ -7,6 +7,7 @@ import {
   validateKey,
 } from "../lib/keygen";
 import type { KeygenLicense } from "../lib/keygen";
+import { FROM_EMAIL, errorName } from "../lib/license";
 import { sendEmail } from "../lib/sendEmail";
 import { fetchStripeSession } from "../lib/stripe";
 
@@ -16,7 +17,6 @@ const bodySchema = z.object({
 });
 
 const RENEWALS_KEY = "renewalSessionIds";
-const FROM_EMAIL = "BeatMist <noreply@beatmist.com>";
 
 const readRenewals = (license: KeygenLicense): string[] => {
   const value = license.attributes.metadata[RENEWALS_KEY];
@@ -142,7 +142,7 @@ const notify = async (
         ].join("\n"),
       );
     } catch (err) {
-      console.error("[Renew] Failed to send customer email:", err);
+      console.error("[Renew] Failed to send customer email:", errorName(err));
     }
   }
   try {
@@ -154,14 +154,12 @@ const notify = async (
       [
         "BeatMist Pro のライセンスが更新されました。",
         "",
-        `メール: ${email ?? "不明"}`,
         `ライセンス ID: ${license.id}`,
         `新しい期限: ${expiry}`,
         `Stripe Session ID: ${sessionId}`,
       ].join("\n"),
-      email,
     );
   } catch (err) {
-    console.error("[Renew] Failed to send admin notification:", err);
+    console.error("[Renew] Failed to send admin notification:", errorName(err));
   }
 };
