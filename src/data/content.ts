@@ -241,7 +241,12 @@ interface PricingTier {
   readonly description: string;
   readonly features: readonly string[];
   readonly recommended: boolean;
-  readonly cta: { readonly label: string; readonly href: string };
+  readonly cta: {
+    readonly label: string;
+    readonly href: string;
+    /** 指定すると、購入のボタンを押せない状態にし、この文言を理由として出す */
+    readonly disabledReason?: string;
+  };
 }
 
 export const pricing = {
@@ -280,8 +285,10 @@ export const pricingTiers: readonly PricingTier[] = [
     ],
     recommended: true,
     cta: {
-      label: "ライセンスを購入",
-      href: "https://buy.stripe.com/7sY00c0qvd7hf7B10zdMI00",
+      label: "準備中",
+      href: "",
+      disabledReason:
+        "月額プランの開始に向けて、購入の受け付けを一時的に止めています。開始まで、しばらくお待ちください。",
     },
   },
 ];

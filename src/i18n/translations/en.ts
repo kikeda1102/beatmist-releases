@@ -95,7 +95,9 @@ const en: Record<string, string> = {
   "Freeプランですべての基本機能をお使いいただけます。\nProライセンスではプレイリスト・マイタグの一括編集など全機能が解放されます。\n購入から 1 年間の間に追加される Pro の機能は、追加料金なしでご利用いただけます。1 年を過ぎても、それまでに追加された機能は引き続きご利用いただけます。1 年を過ぎてから追加される機能は、1 年ごとに 1,980 円の更新で利用可能となります。":
     "All essential features are available with the Free plan.\nThe Pro license unlocks everything, including playlist & MyTag batch editing.\nPro features added within one year of purchase are included at no extra cost. After that year, the features added up to that point keep working. Features added after the first year are available with a renewal at ¥1,980 per year.",
   無料で始める: "Get Started Free",
-  ライセンスを購入: "Buy License",
+  準備中: "Coming Soon",
+  "月額プランの開始に向けて、購入の受け付けを一時的に止めています。開始まで、しばらくお待ちください。":
+    "Purchases are temporarily paused ahead of the launch of our monthly plan. Please check back soon.",
   "ベータ版期間中は 20% OFF": "Beta 20% OFF",
 
   // download section
