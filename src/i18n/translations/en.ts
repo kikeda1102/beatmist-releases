@@ -80,8 +80,6 @@ const en: Record<string, string> = {
   楽曲ファイル100曲まで一括変換: "Batch convert up to 100 tracks",
   "楽曲メタデータの閲覧、編集": "Track metadata viewing & editing",
   "波形プレビュー、試聴": "Waveform preview & audition",
-  "買い切り（1 年分の更新付き）":
-    "One-time purchase (1 year of updates)",
   "Freeプランの全機能に加え、以下の機能が利用可能に":
     "All Free plan features, plus:",
   ファイル数無制限での一括フォーマット変換: "Batch convert unlimited tracks",
@@ -89,14 +87,38 @@ const en: Record<string, string> = {
     "rekordbox playlist & MyTag batch editing",
   rekordbox互換: "rekordbox compatible",
   優先サポート: "Priority support",
-  "購入から 1 年間、新しく追加される Pro の機能を使えます。更新は 1 年ごとに ¥1,980 です":
-    "For one year from purchase, you can use newly added Pro features. Renewal is ¥1,980 per year",
+  "基本機能は無料です。たくさんの曲をまとめて変換したいときや、rekordbox のプレイリストとマイタグをまとめて編集したいときは、Pro をお使いください。月額と年額があり、いつでも解約できます。":
+    "Basic features are free. When you want to convert many tracks at once, or edit rekordbox playlists and My Tags in bulk, use Pro. Choose monthly or yearly, and cancel any time.",
+  "価格は税込です。月額と年額は、解約するまで自動で更新されます。解約の方法は、よくあるご質問にあります。":
+    "Prices include tax. Monthly and yearly plans renew automatically until you cancel. See the FAQ for how to cancel.",
+  "Pro 月額": "Pro Monthly",
+  "Pro 年額": "Pro Yearly",
+  毎月: "per month",
+  毎年: "per year",
+  "必要な月だけ契約できます。いつでも解約できます。":
+    "Subscribe only for the months you need. Cancel any time.",
+  "月額の約 4 か月分で、1 年間使えます": "One year for about four months of the monthly price",
+  月額で購入: "Buy monthly",
+  年額で購入: "Buy yearly",
+  "解約するとどうなりますか？": "What happens when I cancel?",
+  "設定画面の『サブスクリプションを管理』から、いつでも解約できます。解約したあとも、支払い済みの期間の終わりまで Pro をお使いいただけます。期間が終わると、Free プランに戻ります。":
+    "You can cancel any time from \"Manage subscription\" in Settings. You can keep using Pro until the end of the period you have paid for. After that, you return to the Free plan.",
+  "月額と年額を切り替えられますか？": "Can I switch between monthly and yearly?",
+  "『サブスクリプションを管理』から切り替えられます。月額から年額に切り替えると、月額の未使用分を差し引いた金額を、その場で請求します。以後は、最初に契約した日を基準に、1 年ごとに更新されます。年額から月額への切り替えは、年額の期間が終わる日に反映されます。":
+    "You can switch from \"Manage subscription\". When you switch from monthly to yearly, you are charged immediately, minus the unused part of the monthly plan. After that, the plan renews every year based on your original start date. Switching from yearly to monthly takes effect on the day the yearly period ends.",
+  "これまでに買い切りで購入しました。どうなりますか？": "I bought Pro as a one-time purchase. What happens to my license?",
+  "初期から BeatMist を支えてくださったことに感謝しています。ご購入いただいた Pro は、これまでどおり、ずっとお使いいただけます。":
+    "Thank you for supporting BeatMist from the early days. Your Pro license keeps working as before, permanently.",
+  "ライセンスキーは変わりますか？": "Will my license key change?",
+  "契約が続くあいだは、同じキーです。月額と年額を切り替えても変わりません。":
+    "While your subscription continues, the key stays the same. It does not change when you switch between monthly and yearly.",
+  "払い戻しはできますか？": "Can I get a refund?",
+  "支払い済みの料金の払い戻しは、原則として行っていません。商品に重大な不具合がある場合は、{contact}からご連絡ください。":
+    "We do not refund payments in principle. If the product has a serious defect, please reach out through the {contact}.",
+  "請求と解約は、設定画面の「サブスクリプションを管理」から行えます。":
+    "You can manage billing and cancel from \"Manage subscription\" in Settings.",
   全機能解放: "Full Unlock",
-  "Freeプランですべての基本機能をお使いいただけます。\nProライセンスではプレイリスト・マイタグの一括編集など全機能が解放されます。\n購入から 1 年間の間に追加される Pro の機能は、追加料金なしでご利用いただけます。1 年を過ぎても、それまでに追加された機能は引き続きご利用いただけます。1 年を過ぎてから追加される機能は、1 年ごとに 1,980 円の更新で利用可能となります。":
-    "All essential features are available with the Free plan.\nThe Pro license unlocks everything, including playlist & MyTag batch editing.\nPro features added within one year of purchase are included at no extra cost. After that year, the features added up to that point keep working. Features added after the first year are available with a renewal at ¥1,980 per year.",
   無料で始める: "Get Started Free",
-  ライセンスを購入: "Buy License",
-  "ベータ版期間中は 20% OFF": "Beta 20% OFF",
 
   // download section
   無料ではじめる: "Get Started Free",

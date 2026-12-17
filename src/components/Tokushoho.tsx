@@ -102,10 +102,8 @@ export default function Tokushoho() {
             <Row>
               <Header>販売価格</Header>
               <Data>
-                各商品ページに記載の価格（税込）
-                <br />
                 {keepNumberWithUnit(
-                  "Pro の更新: 1 年ごとに 1,980 円（税込）。更新するかどうかは任意です。",
+                  "Pro 月額: 980 円（税込）／Pro 年額: 3,980 円（税込）",
                 )}
               </Data>
             </Row>
@@ -119,7 +117,7 @@ export default function Tokushoho() {
             </Row>
             <Row>
               <Header>支払い時期</Header>
-              <Data>購入時に即時決済</Data>
+              <Data>購入時に決済します。以後、月額は毎月、年額は毎年、購入日と同じ日に自動で決済します。</Data>
             </Row>
             <Row>
               <Header>商品の引渡し時期</Header>
@@ -128,9 +126,9 @@ export default function Tokushoho() {
             <Row>
               <Header>返品・交換・キャンセル</Header>
               <Data>
-                デジタル商品の性質上、購入後の返品・交換・キャンセルには応じかねます。
+                いつでも解約できます。解約すると、次の更新日以降の請求は行いません。
                 <br />
-                ただし、商品に重大な不具合がある場合は、メールにてお問い合わせください。
+                支払い済みの料金の払い戻しは、原則として行っていません。商品に重大な不具合がある場合は、メールにてお問い合わせください。
               </Data>
             </Row>
             <Row>

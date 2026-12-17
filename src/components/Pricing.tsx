@@ -42,11 +42,11 @@ const Grid = styled.div`
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.5rem;
-  max-width: 800px;
+  max-width: 1080px;
   margin: 0 auto;
 
   ${media.md} {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
   }
 `;
 
@@ -94,15 +94,7 @@ const Price = styled.div`
   line-height: 1.2;
 `;
 
-const OriginalPrice = styled.span`
-  font-size: 1.25rem;
-  font-weight: 500;
-  color: ${colors.textMuted};
-  text-decoration: line-through;
-  margin-right: 0.5rem;
-`;
-
-const DiscountBadge = styled.span`
+const ComparisonBadge = styled.span`
   display: inline-block;
   font-size: 0.75rem;
   font-weight: 600;
@@ -138,6 +130,21 @@ const TierDescription = styled.p<{ $highlighted?: boolean }>`
       padding: 0.5rem 0.75rem;
       margin-top: 0.75rem;
     `}
+`;
+
+const CardNote = styled.p`
+  font-size: 0.875rem;
+  color: ${colors.textSecondary};
+  margin-top: 0.75rem;
+`;
+
+const Notice = styled.p`
+  font-size: 0.875rem;
+  color: ${colors.textSecondary};
+  text-align: center;
+  max-width: 640px;
+  margin: 1.5rem auto 0;
+  line-height: 1.8;
 `;
 
 const FeatureList = styled.ul`
@@ -186,18 +193,16 @@ export default function Pricing() {
                   )}
                 </TierNameRow>
                 <Price>
-                  {tier.originalPrice && (
-                    <OriginalPrice>{tier.originalPrice}</OriginalPrice>
-                  )}
                   {tier.price}
                   {tier.priceNote && <PriceNote>{t(tier.priceNote)}</PriceNote>}
                 </Price>
-                {tier.originalPrice && (
-                  <DiscountBadge>{t("ベータ版期間中は 20% OFF")}</DiscountBadge>
+                {tier.comparison && (
+                  <ComparisonBadge>{t(tier.comparison)}</ComparisonBadge>
                 )}
                 <TierDescription $highlighted={tier.recommended}>
                   {t(tier.description)}
                 </TierDescription>
+                {tier.note && <CardNote>{t(tier.note)}</CardNote>}
               </CardHeader>
               <FeatureList>
                 {tier.features.map((feature) => (
@@ -213,6 +218,7 @@ export default function Pricing() {
             </Card>
           ))}
         </Grid>
+        <Notice>{t(pricing.notice)}</Notice>
       </Container>
     </Section>
   );

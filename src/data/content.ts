@@ -223,6 +223,33 @@ export const faq: Faq = {
       answer:
         "BeatMistは変換前に必ずオリジナルファイルを自動バックアップします。変換後も、ワンクリックでいつでも元の状態に戻せます。また、音声変換にはFFmpegを使用しており、ロスレス形式間の変換ではビット単位で完全な変換が行われます。ダウンサンプリングが必要な場合も、CDJの対応範囲内で最大のスペックを維持する設計です。",
     },
+    {
+      question: "解約するとどうなりますか？",
+      answer:
+        "設定画面の『サブスクリプションを管理』から、いつでも解約できます。解約したあとも、支払い済みの期間の終わりまで Pro をお使いいただけます。期間が終わると、Free プランに戻ります。",
+    },
+    {
+      question: "月額と年額を切り替えられますか？",
+      answer:
+        "『サブスクリプションを管理』から切り替えられます。月額から年額に切り替えると、月額の未使用分を差し引いた金額を、その場で請求します。以後は、最初に契約した日を基準に、1 年ごとに更新されます。年額から月額への切り替えは、年額の期間が終わる日に反映されます。",
+    },
+    {
+      question: "これまでに買い切りで購入しました。どうなりますか？",
+      answer:
+        "初期から BeatMist を支えてくださったことに感謝しています。ご購入いただいた Pro は、これまでどおり、ずっとお使いいただけます。",
+    },
+    {
+      question: "ライセンスキーは変わりますか？",
+      answer: "契約が続くあいだは、同じキーです。月額と年額を切り替えても変わりません。",
+    },
+    {
+      question: "払い戻しはできますか？",
+      answer:
+        "支払い済みの料金の払い戻しは、原則として行っていません。商品に重大な不具合がある場合は、{contact}からご連絡ください。",
+      links: {
+        contact: { label: "お問い合わせフォーム", href: "/#contact" },
+      },
+    },
   ],
 };
 
@@ -236,8 +263,9 @@ export const download = {
 interface PricingTier {
   readonly name: string;
   readonly price: string;
-  readonly originalPrice?: string;
   readonly priceNote: string;
+  readonly comparison?: string;
+  readonly note?: string;
   readonly description: string;
   readonly features: readonly string[];
   readonly recommended: boolean;
@@ -247,8 +275,16 @@ interface PricingTier {
 export const pricing = {
   title: "料金プラン",
   description:
-    "Freeプランですべての基本機能をお使いいただけます。\nProライセンスではプレイリスト・マイタグの一括編集など全機能が解放されます。\n購入から 1 年間の間に追加される Pro の機能は、追加料金なしでご利用いただけます。1 年を過ぎても、それまでに追加された機能は引き続きご利用いただけます。1 年を過ぎてから追加される機能は、1 年ごとに 1,980 円の更新で利用可能となります。",
+    "基本機能は無料です。たくさんの曲をまとめて変換したいときや、rekordbox のプレイリストとマイタグをまとめて編集したいときは、Pro をお使いください。月額と年額があり、いつでも解約できます。",
+  notice:
+    "価格は税込です。月額と年額は、解約するまで自動で更新されます。解約の方法は、よくあるご質問にあります。",
 } as const;
+
+const PRO_FEATURES_LIST = [
+  "ファイル数無制限での一括フォーマット変換",
+  "rekordboxプレイリスト・マイタグの一括編集",
+  "優先サポート",
+] as const;
 
 export const pricingTiers: readonly PricingTier[] = [
   {
@@ -267,22 +303,24 @@ export const pricingTiers: readonly PricingTier[] = [
     cta: { label: "無料で始める", href: "/#download" },
   },
   {
-    name: "Pro",
-    price: "¥3,980",
-    originalPrice: "¥4,980",
-    priceNote: "買い切り（1 年分の更新付き）",
+    name: "Pro 月額",
+    price: "¥980",
+    priceNote: "毎月",
+    note: "必要な月だけ契約できます。いつでも解約できます。",
     description: "Freeプランの全機能に加え、以下の機能が利用可能に",
-    features: [
-      "ファイル数無制限での一括フォーマット変換",
-      "rekordboxプレイリスト・マイタグの一括編集",
-      "優先サポート",
-      "購入から 1 年間、新しく追加される Pro の機能を使えます。更新は 1 年ごとに ¥1,980 です",
-    ],
+    features: PRO_FEATURES_LIST,
+    recommended: false,
+    cta: { label: "月額で購入", href: "/#pricing" },
+  },
+  {
+    name: "Pro 年額",
+    price: "¥3,980",
+    priceNote: "毎年",
+    comparison: "月額の約 4 か月分で、1 年間使えます",
+    description: "Freeプランの全機能に加え、以下の機能が利用可能に",
+    features: PRO_FEATURES_LIST,
     recommended: true,
-    cta: {
-      label: "ライセンスを購入",
-      href: "https://buy.stripe.com/7sY00c0qvd7hf7B10zdMI00",
-    },
+    cta: { label: "年額で購入", href: "/#pricing" },
   },
 ];
 

@@ -69,6 +69,13 @@ const Warning = styled.p`
   text-align: left;
 `;
 
+const ManageNote = styled.p`
+  text-align: left;
+  font-size: 0.875rem;
+  color: ${colors.textSecondary};
+  margin-bottom: 2rem;
+`;
+
 const Steps = styled.ol`
   text-align: left;
   font-size: 0.875rem;
@@ -190,6 +197,10 @@ function SuccessContent() {
               <li>{t("設定 → ライセンス を開く")}</li>
               <li>{t("キーを貼り付けて「アクティベート」をクリック")}</li>
             </Steps>
+
+            <ManageNote>
+              {t("請求と解約は、設定画面の「サブスクリプションを管理」から行えます。")}
+            </ManageNote>
 
             <HomeLink href="/">&larr; {t("ホームに戻る")}</HomeLink>
           </>
