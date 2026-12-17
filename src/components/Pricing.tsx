@@ -2,7 +2,6 @@ import styled, { css } from "styled-components";
 import { colors, fonts, media, spacing } from "../styles/theme";
 import { pricing, pricingTiers } from "../data/content";
 import { useTranslation } from "../i18n";
-import Badge from "./shared/Badge";
 import Button from "./shared/Button";
 
 const Section = styled.section`
@@ -147,6 +146,15 @@ const Notice = styled.p`
   line-height: 1.8;
 `;
 
+const NoticeLink = styled.a`
+  color: ${colors.accent};
+  text-decoration: none;
+
+  &:hover {
+    color: ${colors.accentHover};
+  }
+`;
+
 const FeatureList = styled.ul`
   list-style: none;
   display: flex;
@@ -188,9 +196,6 @@ export default function Pricing() {
               <CardHeader>
                 <TierNameRow>
                   <TierName>{tier.name}</TierName>
-                  {tier.recommended && (
-                    <Badge text={t("全機能解放")} variant="recommended" />
-                  )}
                 </TierNameRow>
                 <Price>
                   {tier.price}
@@ -218,7 +223,12 @@ export default function Pricing() {
             </Card>
           ))}
         </Grid>
-        <Notice>{t(pricing.notice)}</Notice>
+        <Notice>
+          {t(pricing.notice)}{" "}
+          <NoticeLink href={pricing.noticeLink.href}>
+            {t(pricing.noticeLink.label)}
+          </NoticeLink>
+        </Notice>
       </Container>
     </Section>
   );

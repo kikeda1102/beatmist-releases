@@ -121,6 +121,12 @@ const docPages = [
       "ファイル変換やrekordboxプレイリスト・マイタグの操作をrekordboxデータベースに自動反映する機能について説明します。",
   },
   {
+    href: "/docs/subscription",
+    title: "サブスクリプションについて",
+    description:
+      "月額と年額の Pro の解約、プランの切り替え、支払いに失敗したとき、払い戻しについて説明します。",
+  },
+  {
     href: "/docs/rekordbox-backup",
     title: "rekordboxデータベースのバックアップと復元",
     description:

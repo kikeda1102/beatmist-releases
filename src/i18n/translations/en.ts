@@ -87,10 +87,6 @@ const en: Record<string, string> = {
     "rekordbox playlist & MyTag batch editing",
   rekordbox互換: "rekordbox compatible",
   優先サポート: "Priority support",
-  "基本機能は無料です。たくさんの曲をまとめて変換したいときや、rekordbox のプレイリストとマイタグをまとめて編集したいときは、Pro をお使いください。月額と年額があり、いつでも解約できます。":
-    "Basic features are free. When you want to convert many tracks at once, or edit rekordbox playlists and My Tags in bulk, use Pro. Choose monthly or yearly, and cancel any time.",
-  "価格は税込です。月額と年額は、解約するまで自動で更新されます。解約の方法は、よくあるご質問にあります。":
-    "Prices include tax. Monthly and yearly plans renew automatically until you cancel. See the FAQ for how to cancel.",
   "Pro 月額": "Pro Monthly",
   "Pro 年額": "Pro Yearly",
   毎月: "per month",
@@ -98,26 +94,45 @@ const en: Record<string, string> = {
   "必要な月だけ契約できます。いつでも解約できます。":
     "Subscribe only for the months you need. Cancel any time.",
   "月額の約 4 か月分で、1 年間使えます": "One year for about four months of the monthly price",
+  "基本機能は無料です。大量の曲の変換や、rekordbox のプレイリストとマイタグの一括編集には、Pro をお使いください。月額と年額があり、いつでも解約できます。":
+    "Basic features are free. Use Pro to convert many tracks at once or edit rekordbox playlists and My Tags in bulk. Choose monthly or yearly, and cancel any time.",
+  "価格は税込です。月額と年額は、解約するまで自動で更新されます。":
+    "Prices include tax. Monthly and yearly plans renew automatically until you cancel.",
+  解約やプランの切り替えについて: "About canceling and switching plans",
+  "いつでも解約できますか？": "Can I cancel at any time?",
+  "はい。設定画面からいつでも解約できます。解約したあとも、支払い済みの期間は Pro を使えます。詳しくは{subscription}をご覧ください。":
+    "Yes. You can cancel at any time from Settings. After canceling, you can keep using Pro until the end of the period you paid for. See {subscription} for details.",
+  サブスクリプションについて: "About subscriptions",
+  "月額と年額の Pro の解約、プランの切り替え、支払いに失敗したとき、払い戻しについて説明します。":
+    "How to cancel monthly and yearly Pro, switch plans, what happens when a payment fails, and refunds.",
+  "月額と年額の Pro について、解約、プランの切り替え、支払いに失敗したとき、ライセンスキー、払い戻しを説明します。":
+    "This page explains canceling monthly and yearly Pro, switching plans, failed payments, license keys, and refunds.",
+  解約: "Canceling",
+  "設定画面の「サブスクリプションを管理」を開くと、いつでも解約できます。":
+    "You can cancel at any time from \"Manage subscription\" in Settings.",
+  "解約しても、支払い済みの期間の終わりまでは Pro を使えます。期間が終わると Free プランに戻ります。":
+    "Even after canceling, you can use Pro until the end of the period you paid for. After that, you return to the Free plan.",
+  月額と年額の切り替え: "Switching between monthly and yearly",
+  "「サブスクリプションを管理」から切り替えられます。":
+    "You can switch from \"Manage subscription\".",
+  "月額から年額への切り替えは、その場で反映されます。月額の未使用分を差し引いた金額を請求し、以後は最初に契約した日を基準に 1 年ごとに更新されます。":
+    "Switching from monthly to yearly takes effect immediately. You are charged the yearly price minus the unused part of the monthly plan, and the plan then renews every year based on your original start date.",
+  "年額から月額への切り替えは、年額の期間が終わる日に反映されます。":
+    "Switching from yearly to monthly takes effect on the day the yearly period ends.",
+  支払いに失敗したとき: "When a payment fails",
+  "カードの期限切れなどで更新の支払いに失敗すると、決済サービスが自動で再試行します。再試行のあいだは、猶予として Pro を使えます。":
+    "If a renewal payment fails, for example because a card has expired, the payment service retries automatically. You can keep using Pro during the grace period.",
+  "猶予が過ぎても支払いを確認できないときは、Free プランに戻ります。「サブスクリプションを管理」で支払い方法を更新すると、Pro を再び使えます。":
+    "If the payment still cannot be confirmed after the grace period, you return to the Free plan. Update your payment method in \"Manage subscription\" to use Pro again.",
+  "契約が続くあいだは、同じキーを使えます。月額と年額を切り替えても変わりません。":
+    "While your subscription continues, you can keep using the same key. It does not change when you switch between monthly and yearly.",
+  払い戻し: "Refunds",
+  "支払い済みの料金の払い戻しは、原則として行っていません。商品に重大な不具合がある場合は、お問い合わせフォームからご連絡ください。":
+    "We do not refund payments in principle. If the product has a serious defect, please contact us through the contact form.",
   月額で購入: "Buy monthly",
   年額で購入: "Buy yearly",
-  "解約するとどうなりますか？": "What happens when I cancel?",
-  "設定画面の『サブスクリプションを管理』から、いつでも解約できます。解約したあとも、支払い済みの期間の終わりまで Pro をお使いいただけます。期間が終わると、Free プランに戻ります。":
-    "You can cancel any time from \"Manage subscription\" in Settings. You can keep using Pro until the end of the period you have paid for. After that, you return to the Free plan.",
-  "月額と年額を切り替えられますか？": "Can I switch between monthly and yearly?",
-  "『サブスクリプションを管理』から切り替えられます。月額から年額に切り替えると、月額の未使用分を差し引いた金額を、その場で請求します。以後は、最初に契約した日を基準に、1 年ごとに更新されます。年額から月額への切り替えは、年額の期間が終わる日に反映されます。":
-    "You can switch from \"Manage subscription\". When you switch from monthly to yearly, you are charged immediately, minus the unused part of the monthly plan. After that, the plan renews every year based on your original start date. Switching from yearly to monthly takes effect on the day the yearly period ends.",
-  "これまでに買い切りで購入しました。どうなりますか？": "I bought Pro as a one-time purchase. What happens to my license?",
-  "初期から BeatMist を支えてくださったことに感謝しています。ご購入いただいた Pro は、これまでどおり、ずっとお使いいただけます。":
-    "Thank you for supporting BeatMist from the early days. Your Pro license keeps working as before, permanently.",
-  "ライセンスキーは変わりますか？": "Will my license key change?",
-  "契約が続くあいだは、同じキーです。月額と年額を切り替えても変わりません。":
-    "While your subscription continues, the key stays the same. It does not change when you switch between monthly and yearly.",
-  "払い戻しはできますか？": "Can I get a refund?",
-  "支払い済みの料金の払い戻しは、原則として行っていません。商品に重大な不具合がある場合は、{contact}からご連絡ください。":
-    "We do not refund payments in principle. If the product has a serious defect, please reach out through the {contact}.",
   "請求と解約は、設定画面の「サブスクリプションを管理」から行えます。":
     "You can manage billing and cancel from \"Manage subscription\" in Settings.",
-  全機能解放: "Full Unlock",
   無料で始める: "Get Started Free",
 
   // download section
