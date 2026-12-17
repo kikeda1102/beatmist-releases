@@ -1,3 +1,4 @@
+import { licenseEmailHtml, licenseEmailText } from "./licenseEmail";
 import { sendEmail } from "./sendEmail";
 import { expiryFromPeriodEnd, fetchPaidPeriodEnd } from "./subscription";
 
@@ -56,8 +57,6 @@ interface KeygenCreateResponse {
   data?: KeygenLicense;
   errors?: Array<{ title: string; detail: string }>;
 }
-
-const LICENSE_RESEND_URL = "https://beatmist.com/license-resend";
 
 export const FROM_EMAIL = "BeatMist <noreply@beatmist.com>";
 
@@ -194,36 +193,6 @@ export const createLicense = async (
   return key ? { key } : { error: body.errors?.[0]?.detail ?? "Unknown error" };
 };
 
-const licenseEmailBody = (email: string, licenseKeys: string[]): string =>
-  [
-    `${email} 様`,
-    "",
-    "BeatMist Pro をご購入いただき誠にありがとうございます。",
-    licenseKeys.length === 1 ? "ライセンスキーをお届けします。" : "ライセンスキーをお届けします（複数回ご購入されています）。",
-    "",
-    "以下があなたのライセンスキーです：",
-    "",
-    ...licenseKeys.map((key) => `  ${key}`),
-    "",
-    "--- アクティベーション手順 ---",
-    "",
-    "1. BeatMist をダウンロードしてインストール",
-    "2. 設定 → ライセンス を開く",
-    "3. 上記のキーを貼り付けて「アクティベート」をクリック",
-    "",
-    "1つのライセンスキーで最大3台のPCにアクティベートできます。",
-    "",
-    "--- キーをなくしたとき ---",
-    "",
-    "次のページで購入時のメールアドレスを入力すると、キーをこのアドレスへ再送します。",
-    LICENSE_RESEND_URL,
-    "",
-    "ご不明な点がございましたら、お気軽にお問い合わせください。",
-    "https://beatmist.com/#contact",
-    "",
-    "BeatMist",
-  ].join("\n");
-
 export const sendLicenseEmail = (
   env: LicenseEnv,
   email: string,
@@ -234,5 +203,6 @@ export const sendLicenseEmail = (
     FROM_EMAIL,
     email,
     "【BeatMist】Pro ライセンスキーのお届け",
-    licenseEmailBody(email, licenseKeys),
+    licenseEmailText(email, licenseKeys),
+    { html: licenseEmailHtml(email, licenseKeys) },
   );

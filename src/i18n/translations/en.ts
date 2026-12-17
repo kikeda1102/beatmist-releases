@@ -216,9 +216,14 @@ const en: Record<string, string> = {
   "このキーを保存してください。BeatMist Pro のアクティベーションに必要です。":
     "Please save this key. You will need it to activate BeatMist Pro.",
   "BeatMist をダウンロードしてインストール": "Download and install BeatMist",
-  "設定 → ライセンス を開く": "Open Settings → License",
-  "キーを貼り付けて「アクティベート」をクリック":
-    "Paste your key and click Activate",
+  "アプリの右上にある歯車のボタンから設定を開く":
+    "Open Settings with the gear button at the top right of the app",
+  "アプリの右上にある歯車のボタン":
+    "The gear button at the top right of the app",
+  "設定の下のほうにある「ライセンス」の欄にキーを貼り付けて「有効化」をクリック":
+    "Paste your key in the License section near the bottom of Settings and click Enable",
+  "ライセンスの欄のキーの入力欄と「有効化」のボタン":
+    "The key field and the Enable button in the License section",
 
   // release notes section
   過去のバージョンを表示: "Show older versions",

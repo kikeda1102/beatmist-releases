@@ -4,9 +4,12 @@ export async function sendEmail(
   to: string,
   subject: string,
   text: string,
-  options: { replyTo?: string; idempotencyKey?: string } = {},
+  options: { replyTo?: string; idempotencyKey?: string; html?: string } = {},
 ): Promise<boolean> {
   const body: Record<string, unknown> = { from, to, subject, text };
+  if (options.html) {
+    body.html = options.html;
+  }
   if (options.replyTo) {
     body.reply_to = options.replyTo;
   }

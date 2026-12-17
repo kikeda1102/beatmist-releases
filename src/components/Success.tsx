@@ -14,6 +14,7 @@ import {
 } from "./shared/CardPage";
 import { TranslationProvider, useTranslation } from "../i18n";
 import SuccessDownload from "./SuccessDownload";
+import { ACTIVATION_IMAGES } from "../data/activation";
 
 const KeyLabel = styled.p`
   font-size: 0.875rem;
@@ -86,6 +87,15 @@ const Steps = styled.ol`
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+`;
+
+const StepImage = styled.img`
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0.5rem 0;
+  border: 1px solid ${colors.border};
+  border-radius: 0.5rem;
 `;
 
 interface LicenseResponse {
@@ -198,8 +208,24 @@ function SuccessContent() {
                 {t("BeatMist をダウンロードしてインストール")}
                 <SuccessDownload />
               </li>
-              <li>{t("設定 → ライセンス を開く")}</li>
-              <li>{t("キーを貼り付けて「アクティベート」をクリック")}</li>
+              <li>
+                {t("アプリの右上にある歯車のボタンから設定を開く")}
+                <StepImage
+                  src={ACTIVATION_IMAGES.openSettings.path}
+                  width={ACTIVATION_IMAGES.openSettings.width}
+                  height={ACTIVATION_IMAGES.openSettings.height}
+                  alt={t("アプリの右上にある歯車のボタン")}
+                />
+              </li>
+              <li>
+                {t("設定の下のほうにある「ライセンス」の欄にキーを貼り付けて「有効化」をクリック")}
+                <StepImage
+                  src={ACTIVATION_IMAGES.activate.path}
+                  width={ACTIVATION_IMAGES.activate.width}
+                  height={ACTIVATION_IMAGES.activate.height}
+                  alt={t("ライセンスの欄のキーの入力欄と「有効化」のボタン")}
+                />
+              </li>
             </Steps>
 
             <ManageNote>
