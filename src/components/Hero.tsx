@@ -35,12 +35,36 @@ const heroEntrance = (delay: number, duration: number) => css`
   }
 `;
 
+const webpSrcSet = (base: string, widths: readonly number[]): string =>
+  widths.map((width) => `${base}-${width}w.webp ${width}w`).join(", ");
+
+const SCREENSHOT_WIDTHS = [800, 1200, 2400] as const;
+const SCREENSHOT_FULL_WIDTH = 2400;
+// 元の画像の縦横比。読み込み前から高さを確保するために img に指定する
+const SCREENSHOT_SIZE = { width: 3464, height: 2024 } as const;
+// Container の最大幅と、section の左右の余白に合わせる
+const SCREENSHOT_SIZES =
+  "(min-width: 1264px) 1200px, (min-width: 768px) calc(100vw - 4rem), calc(100vw - 3rem)";
+
 const heroScreenshots = [
-  { src: "/images/hero-screenshot-1.png", alt: "BeatMist - Library" },
-  { src: "/images/hero-screenshot-2.png", alt: "BeatMist - Format Conversion" },
-  { src: "/images/hero-screenshot-3.png", alt: "BeatMist - Track Selection" },
-  { src: "/images/hero-screenshot-4.png", alt: "BeatMist - Settings" },
-];
+  "BeatMist - Library",
+  "BeatMist - Format Conversion",
+  "BeatMist - Track Selection",
+  "BeatMist - Settings",
+].map((alt, index) => {
+  const base = `/images/hero-screenshot-${index + 1}`;
+  return {
+    src: `${base}-${SCREENSHOT_FULL_WIDTH}w.webp`,
+    srcSet: webpSrcSet(base, SCREENSHOT_WIDTHS),
+    alt,
+  };
+});
+
+const APP_ICON_BASE = "/images/app-icon";
+const APP_ICON_WIDTHS = [440, 660, 880] as const;
+// AppIconBg の表示幅と合わせる
+const APP_ICON_SIZES =
+  "(min-width: 1280px) 440px, (min-width: 1024px) 380px, (min-width: 768px) 320px, 220px";
 
 const heroBgRadialsStyle = {
   background: [
@@ -294,6 +318,7 @@ const SlideImageWrapper = styled.div`
 
 const SlideImage = styled.img`
   width: 100%;
+  height: auto;
   display: block;
   transform: scale(1.06) translateY(2%);
 `;
@@ -392,7 +417,13 @@ export default function Hero() {
       <div data-hero-bg="fade" />
       <Container>
         <HeadlineWrapper>
-          <AppIconBg src="/images/app-icon.webp" alt="" aria-hidden="true" />
+          <AppIconBg
+            sizes={APP_ICON_SIZES}
+            srcSet={webpSrcSet(APP_ICON_BASE, APP_ICON_WIDTHS)}
+            src={`${APP_ICON_BASE}-880w.webp`}
+            alt=""
+            aria-hidden="true"
+          />
           <Headline>{hero.headline}</Headline>
         </HeadlineWrapper>
         <Tagline>
@@ -430,7 +461,10 @@ export default function Hero() {
                   }}
                 >
                   <SlideImage
+                    sizes={SCREENSHOT_SIZES}
+                    srcSet={screenshot.srcSet}
                     src={screenshot.src}
+                    {...SCREENSHOT_SIZE}
                     alt={screenshot.alt}
                     loading="lazy"
                     decoding="async"
