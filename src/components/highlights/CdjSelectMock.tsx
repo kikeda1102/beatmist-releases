@@ -1,4 +1,5 @@
 import styled, { keyframes } from "styled-components";
+import { fonts } from "../../styles/theme";
 
 const ROW_HEIGHT = 30;
 const ROWS = [
@@ -109,7 +110,7 @@ export default function CdjSelectMock() {
             y={dropdownY + 4 + ROW_HEIGHT * i + ROW_HEIGHT / 2 + 5}
             fill="rgba(255, 255, 255, 0.95)"
             fontSize="14"
-            fontFamily="'Noto Sans JP', system-ui, sans-serif"
+            fontFamily={fonts.body}
           >
             {name}
           </text>

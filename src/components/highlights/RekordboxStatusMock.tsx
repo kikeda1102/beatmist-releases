@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { fonts } from "../../styles/theme";
 
 const HEADER_Y = 40;
 const ROW_HEIGHT = 38;
@@ -118,7 +119,7 @@ export default function RekordboxStatusMock() {
                 y={centerY + 4}
                 fill="rgba(255, 255, 255, 0.88)"
                 fontSize="13"
-                fontFamily="'IBM Plex Sans', 'Noto Sans JP', system-ui, sans-serif"
+                fontFamily={fonts.body}
               >
                 {track.name}
               </text>
