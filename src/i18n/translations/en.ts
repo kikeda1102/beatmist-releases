@@ -80,8 +80,6 @@ const en: Record<string, string> = {
   楽曲ファイル100曲まで一括変換: "Batch convert up to 100 tracks",
   "楽曲メタデータの閲覧、編集": "Track metadata viewing & editing",
   "波形プレビュー、試聴": "Waveform preview & audition",
-  "買い切り（1 年分の更新付き）":
-    "One-time purchase (1 year of updates)",
   "Freeプランの全機能に加え、以下の機能が利用可能に":
     "All Free plan features, plus:",
   ファイル数無制限での一括フォーマット変換: "Batch convert unlimited tracks",
@@ -89,14 +87,53 @@ const en: Record<string, string> = {
     "rekordbox playlist & MyTag batch editing",
   rekordbox互換: "rekordbox compatible",
   優先サポート: "Priority support",
-  "購入から 1 年間、新しく追加される Pro の機能を使えます。更新は 1 年ごとに ¥1,980 です":
-    "For one year from purchase, you can use newly added Pro features. Renewal is ¥1,980 per year",
-  全機能解放: "Full Unlock",
-  "Freeプランですべての基本機能をお使いいただけます。\nProライセンスではプレイリスト・マイタグの一括編集など全機能が解放されます。\n購入から 1 年間の間に追加される Pro の機能は、追加料金なしでご利用いただけます。1 年を過ぎても、それまでに追加された機能は引き続きご利用いただけます。1 年を過ぎてから追加される機能は、1 年ごとに 1,980 円の更新で利用可能となります。":
-    "All essential features are available with the Free plan.\nThe Pro license unlocks everything, including playlist & MyTag batch editing.\nPro features added within one year of purchase are included at no extra cost. After that year, the features added up to that point keep working. Features added after the first year are available with a renewal at ¥1,980 per year.",
+  月額: "Monthly",
+  年額: "Yearly",
+  毎月: "per month",
+  毎年: "per year",
+  "必要な月だけ契約できます。いつでも解約できます。":
+    "Subscribe only for the months you need. Cancel any time.",
+  "月額の約 4 か月分で、1 年間使えます": "One year for about four months of the monthly price",
+  "基本機能は無料です。大量の曲の変換や、rekordbox のプレイリストとマイタグの一括編集には、Pro ライセンスが必要です。月額と年額があり、いつでも解約できます。":
+    "Basic features are free. A Pro license is required to convert many tracks at once or edit rekordbox playlists and My Tags in bulk. Choose monthly or yearly, and cancel any time.",
+  "価格は税込です。月額と年額は、解約するまで自動で更新されます。":
+    "Prices include tax. Monthly and yearly plans renew automatically until you cancel.",
+  解約やプランの切り替えについて: "About canceling and switching plans",
+  "いつでも解約できますか？": "Can I cancel at any time?",
+  "はい。設定画面からいつでも解約できます。解約したあとも、支払い済みの期間の終わりまで Pro ライセンスが有効です。詳しくは{subscription}をご覧ください。":
+    "Yes. You can cancel at any time from Settings. After canceling, your Pro license stays active until the end of the period you paid for. See {subscription} for details.",
+  サブスクリプションについて: "About subscriptions",
+  "月額と年額の Pro の解約、プランの切り替え、支払いに失敗したとき、払い戻しについて説明します。":
+    "How to cancel monthly and yearly Pro, switch plans, what happens when a payment fails, and refunds.",
+  "月額と年額の Pro について、解約、プランの切り替え、支払いに失敗したとき、ライセンスキー、払い戻しを説明します。":
+    "This page explains canceling monthly and yearly Pro, switching plans, failed payments, license keys, and refunds.",
+  解約: "Canceling",
+  "設定画面の「サブスクリプションを管理」を開くと、いつでも解約できます。":
+    "You can cancel at any time from \"Manage subscription\" in Settings.",
+  "解約しても、支払い済みの期間の終わりまで Pro ライセンスが有効です。期間が終わると Free プランに戻ります。":
+    "Even after canceling, your Pro license stays active until the end of the period you paid for. After that, you return to the Free plan.",
+  月額と年額の切り替え: "Switching between monthly and yearly",
+  "「サブスクリプションを管理」から切り替えられます。":
+    "You can switch from \"Manage subscription\".",
+  "月額から年額への切り替えは、その場で反映されます。月額の未使用分を差し引いた金額を請求し、以後は最初に契約した日を基準に 1 年ごとに更新されます。":
+    "Switching from monthly to yearly takes effect immediately. You are charged the yearly price minus the unused part of the monthly plan, and the plan then renews every year based on your original start date.",
+  "年額から月額への切り替えは、年額の期間が終わる日に反映されます。":
+    "Switching from yearly to monthly takes effect on the day the yearly period ends.",
+  支払いに失敗したとき: "When a payment fails",
+  "カードの期限切れなどで更新の支払いに失敗すると、決済サービスが自動で再試行します。再試行のあいだは、猶予として Pro ライセンスが有効です。":
+    "If a renewal payment fails, for example because a card has expired, the payment service retries automatically. Your Pro license stays active during the grace period.",
+  "猶予が過ぎても支払いを確認できないときは、Free プランに戻ります。「サブスクリプションを管理」で支払い方法を更新すると、Pro ライセンスが再び有効となります。":
+    "If the payment still cannot be confirmed after the grace period, you return to the Free plan. Update your payment method in \"Manage subscription\" to reactivate your Pro license.",
+  "契約が続くあいだは、同じキーを使えます。月額と年額を切り替えても変わりません。":
+    "While your subscription continues, you can keep using the same key. It does not change when you switch between monthly and yearly.",
+  払い戻し: "Refunds",
+  "支払い済みの料金の払い戻しは、原則として行っていません。商品に重大な不具合がある場合は、お問い合わせフォームからご連絡ください。":
+    "We do not refund payments in principle. If the product has a serious defect, please contact us through the contact form.",
+  月額で購入: "Buy monthly",
+  年額で購入: "Buy yearly",
+  "請求と解約は、設定画面の「サブスクリプションを管理」から行えます。":
+    "You can manage billing and cancel from \"Manage subscription\" in Settings.",
   無料で始める: "Get Started Free",
-  ライセンスを購入: "Buy License",
-  "ベータ版期間中は 20% OFF": "Beta 20% OFF",
 
   // download section
   無料ではじめる: "Get Started Free",
@@ -721,36 +758,6 @@ const en: Record<string, string> = {
   ドキュメント一覧に戻る: "Back to Docs",
 
   // renewal
-  "Pro の更新": "Renew Pro",
-  "更新すると、Pro の更新期限が 1 年延びます。期限のあとに追加される Pro の機能を使えます。":
-    "Renewing extends your Pro update period by one year. You can use the Pro features added after your current period ends.",
-  "確認中...": "Checking...",
-  現在の更新期限: "Current update period ends",
-  お支払いへ進む: "Continue to payment",
-  次へ: "Next",
-  "このライセンスキーは見つかりませんでした。キーを確かめて、もう一度入力してください。":
-    "This license key was not found. Check the key and try again.",
-  "このライセンスに更新の期限はありません。更新は必要ありません。":
-    "This license has no update period. You do not need to renew.",
-  "通信に失敗しました。しばらくしてから、もう一度お試しください。":
-    "The request failed. Please try again in a little while.",
-  "お困りの場合は、こちらまでご連絡ください：":
-    "If you need help, please contact us:",
-  更新完了: "Renewal complete",
-  "Pro の更新期限を延長しました。": "Your Pro update period has been extended.",
-  新しい更新期限: "New update period ends",
-  "ライセンスキーは今までと同じです。アプリを開くと、自動で反映されます。":
-    "Your license key is unchanged. The app picks up the new period automatically.",
-  お支払いありがとうございます: "Thank you for your payment",
-  "更新を行うライセンスキーを入力してください。":
-    "Enter the license key you want to renew.",
-  更新する: "Renew",
-  "このライセンスに更新の期限はありません。お支払いについては、お問い合わせください。":
-    "This license has no update period. Please contact us about your payment.",
-  "お支払いを確認できませんでした。お問い合わせください。":
-    "We could not confirm your payment. Please contact us.",
-  "更新に失敗しました。お支払いは完了しているため、お問い合わせください。":
-    "The renewal failed. Your payment went through, so please contact us.",
 };
 
 export default en;

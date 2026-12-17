@@ -1,4 +1,5 @@
 import { displayUserVoices } from "../config";
+import { PAYMENT_LINKS } from "./payment-links";
 
 export const site = {
   name: "BeatMist",
@@ -223,6 +224,14 @@ export const faq: Faq = {
       answer:
         "BeatMistは変換前に必ずオリジナルファイルを自動バックアップします。変換後も、ワンクリックでいつでも元の状態に戻せます。また、音声変換にはFFmpegを使用しており、ロスレス形式間の変換ではビット単位で完全な変換が行われます。ダウンサンプリングが必要な場合も、CDJの対応範囲内で最大のスペックを維持する設計です。",
     },
+    {
+      question: "いつでも解約できますか？",
+      answer:
+        "はい。設定画面からいつでも解約できます。解約したあとも、支払い済みの期間の終わりまで Pro ライセンスが有効です。詳しくは{subscription}をご覧ください。",
+      links: {
+        subscription: { label: "サブスクリプションについて", href: "/docs/subscription" },
+      },
+    },
   ],
 };
 
@@ -233,11 +242,20 @@ export const download = {
   githubRepo: "kikeda1102/beatmist-releases",
 } as const;
 
+interface BillingOption {
+  readonly id: "monthly" | "yearly";
+  readonly label: string;
+  readonly price: string;
+  readonly unit: string;
+  readonly note: string;
+  readonly cta: { readonly label: string; readonly href: string };
+}
+
 interface PricingTier {
   readonly name: string;
   readonly price: string;
-  readonly originalPrice?: string;
   readonly priceNote: string;
+  readonly billingOptions?: readonly BillingOption[];
   readonly description: string;
   readonly features: readonly string[];
   readonly recommended: boolean;
@@ -247,8 +265,17 @@ interface PricingTier {
 export const pricing = {
   title: "料金プラン",
   description:
-    "Freeプランですべての基本機能をお使いいただけます。\nProライセンスではプレイリスト・マイタグの一括編集など全機能が解放されます。\n購入から 1 年間の間に追加される Pro の機能は、追加料金なしでご利用いただけます。1 年を過ぎても、それまでに追加された機能は引き続きご利用いただけます。1 年を過ぎてから追加される機能は、1 年ごとに 1,980 円の更新で利用可能となります。",
+    "基本機能は無料です。大量の曲の変換や、rekordbox のプレイリストとマイタグの一括編集には、Pro ライセンスが必要です。月額と年額があり、いつでも解約できます。",
+  notice:
+    "価格は税込です。月額と年額は、解約するまで自動で更新されます。",
+  noticeLink: { label: "解約やプランの切り替えについて", href: "/docs/subscription" },
 } as const;
+
+const PRO_FEATURES_LIST = [
+  "ファイル数無制限での一括フォーマット変換",
+  "rekordboxプレイリスト・マイタグの一括編集",
+  "優先サポート",
+] as const;
 
 export const pricingTiers: readonly PricingTier[] = [
   {
@@ -268,21 +295,30 @@ export const pricingTiers: readonly PricingTier[] = [
   },
   {
     name: "Pro",
-    price: "¥3,980",
-    originalPrice: "¥4,980",
-    priceNote: "買い切り（1 年分の更新付き）",
+    price: "",
+    priceNote: "",
     description: "Freeプランの全機能に加え、以下の機能が利用可能に",
-    features: [
-      "ファイル数無制限での一括フォーマット変換",
-      "rekordboxプレイリスト・マイタグの一括編集",
-      "優先サポート",
-      "購入から 1 年間、新しく追加される Pro の機能を使えます。更新は 1 年ごとに ¥1,980 です",
-    ],
+    features: PRO_FEATURES_LIST,
     recommended: true,
-    cta: {
-      label: "ライセンスを購入",
-      href: "https://buy.stripe.com/7sY00c0qvd7hf7B10zdMI00",
-    },
+    cta: { label: "", href: "" },
+    billingOptions: [
+      {
+        id: "monthly",
+        label: "月額",
+        price: "¥980",
+        unit: "毎月",
+        note: "必要な月だけ契約できます。いつでも解約できます。",
+        cta: { label: "月額で購入", href: PAYMENT_LINKS.monthly },
+      },
+      {
+        id: "yearly",
+        label: "年額",
+        price: "¥3,980",
+        unit: "毎年",
+        note: "月額の約 4 か月分で、1 年間使えます",
+        cta: { label: "年額で購入", href: PAYMENT_LINKS.yearly },
+      },
+    ],
   },
 ];
 

@@ -1,8 +1,8 @@
+import { useState } from "react";
 import styled, { css } from "styled-components";
 import { colors, fonts, media, spacing } from "../styles/theme";
 import { pricing, pricingTiers } from "../data/content";
 import { useTranslation } from "../i18n";
-import Badge from "./shared/Badge";
 import Button from "./shared/Button";
 
 const Section = styled.section`
@@ -42,7 +42,7 @@ const Grid = styled.div`
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.5rem;
-  max-width: 800px;
+  max-width: 900px;
   margin: 0 auto;
 
   ${media.md} {
@@ -94,15 +94,7 @@ const Price = styled.div`
   line-height: 1.2;
 `;
 
-const OriginalPrice = styled.span`
-  font-size: 1.25rem;
-  font-weight: 500;
-  color: ${colors.textMuted};
-  text-decoration: line-through;
-  margin-right: 0.5rem;
-`;
-
-const DiscountBadge = styled.span`
+const ComparisonBadge = styled.span`
   display: inline-block;
   font-size: 0.75rem;
   font-weight: 600;
@@ -140,6 +132,30 @@ const TierDescription = styled.p<{ $highlighted?: boolean }>`
     `}
 `;
 
+const CardNote = styled.p`
+  font-size: 0.875rem;
+  color: ${colors.textSecondary};
+  margin-top: 0.75rem;
+`;
+
+const Notice = styled.p`
+  font-size: 0.875rem;
+  color: ${colors.textSecondary};
+  text-align: center;
+  max-width: 640px;
+  margin: 1.5rem auto 0;
+  line-height: 1.8;
+`;
+
+const NoticeLink = styled.a`
+  color: ${colors.accent};
+  text-decoration: none;
+
+  &:hover {
+    color: ${colors.accentHover};
+  }
+`;
+
 const FeatureList = styled.ul`
   list-style: none;
   display: flex;
@@ -165,54 +181,125 @@ const FeatureItem = styled.li`
   }
 `;
 
+const Segmented = styled.div`
+  display: inline-flex;
+  padding: 0.25rem;
+  margin-bottom: 1rem;
+  border: 1px solid ${colors.border};
+  border-radius: 0.5rem;
+  background: ${colors.bgSecondary};
+`;
+
+const SegmentButton = styled.button<{ $active: boolean }>`
+  border: 0;
+  border-radius: 0.375rem;
+  padding: 0.375rem 1.25rem;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: ${({ $active }) => ($active ? colors.bgPrimary : colors.textSecondary)};
+  background: ${({ $active }) => ($active ? colors.accent : "transparent")};
+`;
+
+type Tier = (typeof pricingTiers)[number];
+type Option = NonNullable<Tier["billingOptions"]>[number];
+
+function BillingToggle({
+  options,
+  selected,
+  onSelect,
+}: {
+  options: readonly Option[];
+  selected: Option;
+  onSelect: (id: Option["id"]) => void;
+}) {
+  const { t } = useTranslation();
+  return (
+    <>
+      <Segmented role="group">
+        {options.map((o) => (
+          <SegmentButton
+            key={o.id}
+            type="button"
+            $active={o.id === selected.id}
+            aria-pressed={o.id === selected.id}
+            onClick={() => onSelect(o.id)}
+          >
+            {t(o.label)}
+          </SegmentButton>
+        ))}
+      </Segmented>
+      <Price>
+        {selected.price}
+        <PriceNote>{t(selected.unit)}</PriceNote>
+      </Price>
+      {selected.id === "yearly" ? (
+        <ComparisonBadge>{t(selected.note)}</ComparisonBadge>
+      ) : (
+        <CardNote>{t(selected.note)}</CardNote>
+      )}
+    </>
+  );
+}
+
 export default function Pricing() {
   const { t } = useTranslation();
+  const [selectedId, setSelectedId] = useState<Option["id"]>("yearly");
 
   return (
     <Section id="pricing">
       <Container>
         <SectionTitle>{t(pricing.title)}</SectionTitle>
-        <SectionDescription>
-          {t(pricing.description)}
-        </SectionDescription>
+        <SectionDescription>{t(pricing.description)}</SectionDescription>
         <Grid>
-          {pricingTiers.map((tier) => (
-            <Card key={tier.name} $recommended={tier.recommended}>
-              <CardHeader>
-                <TierNameRow>
-                  <TierName>{tier.name}</TierName>
-                  {tier.recommended && (
-                    <Badge text={t("全機能解放")} variant="recommended" />
+          {pricingTiers.map((tier) => {
+            const options = tier.billingOptions;
+            const selected =
+              options?.find((o) => o.id === selectedId) ?? options?.[0];
+            return (
+              <Card key={tier.name} $recommended={tier.recommended}>
+                <CardHeader>
+                  <TierNameRow>
+                    <TierName>{tier.name}</TierName>
+                  </TierNameRow>
+                  {options && selected ? (
+                    <BillingToggle
+                      options={options}
+                      selected={selected}
+                      onSelect={setSelectedId}
+                    />
+                  ) : options ? null : (
+                    <Price>{tier.price}</Price>
                   )}
-                </TierNameRow>
-                <Price>
-                  {tier.originalPrice && (
-                    <OriginalPrice>{tier.originalPrice}</OriginalPrice>
-                  )}
-                  {tier.price}
-                  {tier.priceNote && <PriceNote>{t(tier.priceNote)}</PriceNote>}
-                </Price>
-                {tier.originalPrice && (
-                  <DiscountBadge>{t("ベータ版期間中は 20% OFF")}</DiscountBadge>
+                  <TierDescription $highlighted={tier.recommended}>
+                    {t(tier.description)}
+                  </TierDescription>
+                </CardHeader>
+                <FeatureList>
+                  {tier.features.map((feature) => (
+                    <FeatureItem key={feature}>{t(feature)}</FeatureItem>
+                  ))}
+                </FeatureList>
+                {options && selected ? (
+                  <Button href={selected.cta.href} variant="primary">
+                    {t(selected.cta.label)}
+                  </Button>
+                ) : options ? null : (
+                  <Button href={tier.cta.href} variant="secondary">
+                    {t(tier.cta.label)}
+                  </Button>
                 )}
-                <TierDescription $highlighted={tier.recommended}>
-                  {t(tier.description)}
-                </TierDescription>
-              </CardHeader>
-              <FeatureList>
-                {tier.features.map((feature) => (
-                  <FeatureItem key={feature}>{t(feature)}</FeatureItem>
-                ))}
-              </FeatureList>
-              <Button
-                href={tier.cta.href}
-                variant={tier.recommended ? "primary" : "secondary"}
-              >
-                {t(tier.cta.label)}
-              </Button>
-            </Card>
-          ))}
+              </Card>
+            );
+          })}
         </Grid>
+        <Notice>
+          {t(pricing.notice)}{" "}
+          <NoticeLink href={pricing.noticeLink.href}>
+            {t(pricing.noticeLink.label)}
+          </NoticeLink>
+        </Notice>
       </Container>
     </Section>
   );

@@ -1,0 +1,12 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Subscription from "../../components/Subscription";
+import { site } from "../../data/content";
+---
+
+<Layout
+  title={`${site.name} - サブスクリプションについて`}
+  description="BeatMist Pro の解約、月額と年額の切り替え、支払いに失敗したとき、払い戻しについて"
+>
+  <Subscription client:only="react" />
+</Layout>
