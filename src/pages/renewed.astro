@@ -1,9 +1,0 @@
----
-import Layout from "../layouts/Layout.astro";
-import Renewed from "../components/Renewed";
-import { site } from "../data/content";
----
-
-<Layout title={`${site.name} - Renewal Complete`} description="Your BeatMist Pro renewal">
-  <Renewed client:only="react" />
-</Layout>

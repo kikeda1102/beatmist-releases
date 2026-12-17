@@ -7,6 +7,7 @@ import {
   errorName,
   findLicenseBySession,
   isProPurchase,
+  proProductIds,
   sendLicenseEmail,
   stripePaymentUrl,
 } from "../lib/license";
@@ -55,15 +56,12 @@ export async function onRequestGet({
 
   const session: StripeSession = await stripeRes.json();
 
-  if (session.payment_status !== "paid") {
-    return Response.json({ error: "Invalid or unpaid session" }, { status: 400 });
-  }
-
-  if (!env.STRIPE_PRODUCT_ID) {
-    console.error("[License] STRIPE_PRODUCT_ID is not configured");
+  const productIds = proProductIds(env);
+  if (productIds.length === 0) {
+    console.error("[License] No Stripe product IDs are configured");
     return Response.json({ error: "Server misconfigured" }, { status: 500 });
   }
-  if (!isProPurchase(session, env.STRIPE_PRODUCT_ID)) {
+  if (!isProPurchase(session, productIds)) {
     return Response.json({ error: "Not a BeatMist Pro purchase" }, { status: 400 });
   }
 

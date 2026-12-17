@@ -202,53 +202,6 @@ const SegmentButton = styled.button<{ $active: boolean }>`
   background: ${({ $active }) => ($active ? colors.accent : "transparent")};
 `;
 
-const OptionRow = styled.div`
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.75rem;
-  margin-bottom: 1.5rem;
-
-  ${media.sm} {
-    grid-template-columns: repeat(2, 1fr);
-  }
-`;
-
-const OptionBox = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  padding: 1rem;
-  border: 1px solid ${colors.border};
-  border-radius: 0.5rem;
-  background: ${colors.bgSecondary};
-`;
-
-const OptionLabel = styled.span`
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: ${colors.textSecondary};
-`;
-
-const OptionPrice = styled.div`
-  font-family: ${fonts.heading};
-  font-size: 1.75rem;
-  font-weight: 700;
-  color: ${colors.textPrimary};
-  line-height: 1.2;
-`;
-
-const OptionNote = styled.p`
-  flex-grow: 1;
-  font-size: 0.8125rem;
-  color: ${colors.textSecondary};
-  line-height: 1.6;
-`;
-
-type PricingLayout = "toggle" | "dual";
-
-const layout: PricingLayout =
-  import.meta.env.PUBLIC_PRICING_LAYOUT === "dual" ? "dual" : "toggle";
-
 type Tier = (typeof pricingTiers)[number];
 type Option = NonNullable<Tier["billingOptions"]>[number];
 
@@ -290,27 +243,6 @@ function BillingToggle({
   );
 }
 
-function BillingOptionBoxes({ options }: { options: readonly Option[] }) {
-  const { t } = useTranslation();
-  return (
-    <OptionRow>
-      {options.map((o) => (
-        <OptionBox key={o.id}>
-          <OptionLabel>{t(o.label)}</OptionLabel>
-          <OptionPrice>
-            {o.price}
-            <PriceNote>{t(o.unit)}</PriceNote>
-          </OptionPrice>
-          <OptionNote>{t(o.note)}</OptionNote>
-          <Button href={o.cta.href} variant={o.id === "yearly" ? "primary" : "secondary"}>
-            {t(o.cta.label)}
-          </Button>
-        </OptionBox>
-      ))}
-    </OptionRow>
-  );
-}
-
 export default function Pricing() {
   const { t } = useTranslation();
   const [selectedId, setSelectedId] = useState<Option["id"]>("yearly");
@@ -331,7 +263,7 @@ export default function Pricing() {
                   <TierNameRow>
                     <TierName>{tier.name}</TierName>
                   </TierNameRow>
-                  {options && selected && layout === "toggle" ? (
+                  {options && selected ? (
                     <BillingToggle
                       options={options}
                       selected={selected}
@@ -344,15 +276,12 @@ export default function Pricing() {
                     {t(tier.description)}
                   </TierDescription>
                 </CardHeader>
-                {options && layout === "dual" && (
-                  <BillingOptionBoxes options={options} />
-                )}
                 <FeatureList>
                   {tier.features.map((feature) => (
                     <FeatureItem key={feature}>{t(feature)}</FeatureItem>
                   ))}
                 </FeatureList>
-                {options && selected && layout === "toggle" ? (
+                {options && selected ? (
                   <Button href={selected.cta.href} variant="primary">
                     {t(selected.cta.label)}
                   </Button>

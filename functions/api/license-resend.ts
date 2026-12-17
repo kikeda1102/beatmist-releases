@@ -6,6 +6,7 @@ import {
   errorName,
   findLicenseBySession,
   isProPurchase,
+  proProductIds,
   sendLicenseEmail,
 } from "../lib/license";
 import { consumeRateLimit, sha256Hex } from "../lib/rateLimit";
@@ -52,7 +53,7 @@ const fetchSessionsByEmail = async (
 // Stripe の検索は大文字と小文字を区別するかわからないため、入力のままと小文字の両方で探す
 const collectLicenseKeys = async (
   env: Env,
-  productId: string,
+  productIds: readonly string[],
   email: string,
 ): Promise<string[]> => {
   const sessions = new Map<string, StripeSession>();
@@ -64,7 +65,7 @@ const collectLicenseKeys = async (
 
   const keys: string[] = [];
   for (const session of sessions.values()) {
-    if (!isProPurchase(session, productId)) continue;
+    if (!isProPurchase(session, productIds)) continue;
     const license = await findLicenseBySession(env, session.id);
     if (license) {
       keys.push(license.attributes.key);
@@ -77,9 +78,9 @@ const collectLicenseKeys = async (
   return keys;
 };
 
-const resendLicense = async (env: Env, productId: string, email: string) => {
+const resendLicense = async (env: Env, productIds: readonly string[], email: string) => {
   try {
-    const keys = await collectLicenseKeys(env, productId, email);
+    const keys = await collectLicenseKeys(env, productIds, email);
     if (keys.length > 0) await sendLicenseEmail(env, email, keys);
   } catch (err) {
     console.error("[LicenseResend] Failed:", errorName(err));
@@ -95,8 +96,9 @@ export async function onRequestPost({
   env: Env;
   waitUntil: (promise: Promise<unknown>) => void;
 }): Promise<Response> {
-  if (!env.STRIPE_PRODUCT_ID || !env.LICENSE_RATE_LIMIT) {
-    console.error("[LicenseResend] STRIPE_PRODUCT_ID or LICENSE_RATE_LIMIT is not configured");
+  const productIds = proProductIds(env);
+  if (productIds.length === 0 || !env.LICENSE_RATE_LIMIT) {
+    console.error("[LicenseResend] Stripe product IDs or LICENSE_RATE_LIMIT is not configured");
     return Response.json({ error: "Server misconfigured" }, { status: 500 });
   }
 
@@ -127,6 +129,6 @@ export async function onRequestPost({
   }
 
   // 購入の有無が応答の速さに出ないよう、検索と送信は応答のあとで行う
-  waitUntil(resendLicense(env, env.STRIPE_PRODUCT_ID, email));
+  waitUntil(resendLicense(env, productIds, email));
   return Response.json({ ok: true });
 }

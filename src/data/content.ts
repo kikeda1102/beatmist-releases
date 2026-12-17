@@ -1,4 +1,5 @@
 import { displayUserVoices } from "../config";
+import { PAYMENT_LINKS } from "./payment-links";
 
 export const site = {
   name: "BeatMist",
@@ -307,7 +308,7 @@ export const pricingTiers: readonly PricingTier[] = [
         price: "¥980",
         unit: "毎月",
         note: "必要な月だけ契約できます。いつでも解約できます。",
-        cta: { label: "月額で購入", href: "/#pricing" },
+        cta: { label: "月額で購入", href: PAYMENT_LINKS.monthly },
       },
       {
         id: "yearly",
@@ -315,7 +316,7 @@ export const pricingTiers: readonly PricingTier[] = [
         price: "¥3,980",
         unit: "毎年",
         note: "月額の約 4 か月分で、1 年間使えます",
-        cta: { label: "年額で購入", href: "/#pricing" },
+        cta: { label: "年額で購入", href: PAYMENT_LINKS.yearly },
       },
     ],
   },
