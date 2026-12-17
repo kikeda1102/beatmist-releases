@@ -91,9 +91,9 @@ const en: Record<string, string> = {
   年額: "Yearly",
   毎月: "per month",
   毎年: "per year",
-  "必要な月だけ契約できます。いつでも解約できます。":
-    "Subscribe only for the months you need. Cancel any time.",
-  "月額の約 4 か月分で、1 年間使えます": "One year for about four months of the monthly price",
+  "年額なら約 4 か月分の料金で 1 年使えます。":
+    "With yearly, a full year costs about four months of the monthly price.",
+  "約 4 か月分の料金で 1 年使えます": "One year for about four months of the monthly price",
   "基本機能は無料です。大量の曲の変換や、rekordbox のプレイリストとマイタグの一括編集には、Pro ライセンスが必要です。月額と年額があり、いつでも解約できます。":
     "Basic features are free. A Pro license is required to convert many tracks at once or edit rekordbox playlists and My Tags in bulk. Choose monthly or yearly, and cancel any time.",
   "価格は税込です。月額と年額は、解約するまで自動で更新されます。":
