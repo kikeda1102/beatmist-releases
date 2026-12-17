@@ -1,4 +1,5 @@
 import styled, { keyframes } from "styled-components";
+import { fonts } from "../../styles/theme";
 
 const ROW_HEIGHT = 34;
 const HEADER_Y = 20;
@@ -126,7 +127,7 @@ export default function BackupRevertMock() {
                 {row.fmt}
               </text>
 
-              <text x={COL_FILE_X} y={textY} fill="rgba(255, 255, 255, 0.88)" fontSize="11" fontFamily="'IBM Plex Sans', 'Noto Sans JP', system-ui, sans-serif">
+              <text x={COL_FILE_X} y={textY} fill="rgba(255, 255, 255, 0.88)" fontSize="11" fontFamily={fonts.body}>
                 {row.file}
               </text>
 

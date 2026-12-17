@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { fonts } from "../../styles/theme";
 
 const FOLDERS = [
   { path: "~/Desktop/beatmist_test", tracks: 9 },
@@ -69,7 +70,7 @@ export default function LibraryMock() {
           fill="rgba(255, 255, 255, 0.95)"
           fontSize="15"
           fontWeight="700"
-          fontFamily="'Noto Sans JP', system-ui, sans-serif"
+          fontFamily={fonts.body}
         >
           スキャン対象フォルダ
         </text>
@@ -103,7 +104,7 @@ export default function LibraryMock() {
           y="102"
           fill="rgba(255, 255, 255, 0.4)"
           fontSize="12"
-          fontFamily="'Noto Sans JP', system-ui, sans-serif"
+          fontFamily={fonts.body}
           textAnchor="middle"
         >
           + クリックしてフォルダを追加...
@@ -163,7 +164,7 @@ export default function LibraryMock() {
         </text>
 
         <rect x="390" y="296" width="60" height="20" rx="5" fill="#34CCD0" />
-        <text x="407" y="310" fill="#fff" fontSize="10" fontWeight="600" fontFamily="'Noto Sans JP', system-ui, sans-serif">
+        <text x="407" y="310" fill="#fff" fontSize="10" fontWeight="600" fontFamily={fonts.body}>
           完了
         </text>
       </svg>

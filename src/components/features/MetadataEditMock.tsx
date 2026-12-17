@@ -1,4 +1,5 @@
 import styled, { keyframes } from "styled-components";
+import { fonts } from "../../styles/theme";
 
 const ROW_HEIGHT = 38;
 const HEADER_Y = 20;
@@ -10,7 +11,7 @@ const COL_BPM_X = 430;
 const TRACKS = [
   { title: "Hyakucd Yukaiten", artist: "Mito Tsukino", bpm: "128", cursorX: 170 },
   { title: "Lunatic Wars", artist: "Mito Tsukino", bpm: "156", hasEditIcon: true, cursorX: 0 },
-  { title: "Arc Universe", artist: "Mito Tsukino", bpm: "130", editing: true, cursorX: 78 },
+  { title: "Arc Universe", artist: "Mito Tsukino", bpm: "130", editing: true, cursorX: 75 },
   { title: "Kokoro no Abyss", artist: "Mito Tsukino", bpm: "145", cursorX: 0 },
   { title: "Negoto wa Nete Ie", artist: "Mito Tsukino", bpm: "162", cursorX: 0 },
   { title: "Koiboshi Perico", artist: "Mito Tsukino", bpm: "138", cursorX: 0 },
@@ -134,7 +135,7 @@ export default function MetadataEditMock() {
                     y={textY}
                     fill="rgba(255, 255, 255, 0.95)"
                     fontSize="13"
-                    fontFamily="'Noto Sans JP', system-ui, sans-serif"
+                    fontFamily={fonts.body}
                   >
                     {track.title}
                   </text>
@@ -153,7 +154,7 @@ export default function MetadataEditMock() {
                   y={textY}
                   fill="rgba(255, 255, 255, 0.88)"
                   fontSize="13"
-                  fontFamily="'Noto Sans JP', system-ui, sans-serif"
+                  fontFamily={fonts.body}
                 >
                   {track.title}
                 </text>
@@ -174,7 +175,7 @@ export default function MetadataEditMock() {
                 y={textY}
                 fill="rgba(255, 255, 255, 0.68)"
                 fontSize="12"
-                fontFamily="'Noto Sans JP', system-ui, sans-serif"
+                fontFamily={fonts.body}
               >
                 {track.artist}
               </text>

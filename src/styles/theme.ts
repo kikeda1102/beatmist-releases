@@ -18,9 +18,16 @@ export const colors = {
   borderHover: "#3A3A3A",
 } as const;
 
+// 日本語は Web フォントを読み込まず、端末のフォントを名前で指定する。
+// 游ゴシック（Yu Gothic）は Windows で Regular が細くかすれて表示されるため指定しない。
+// Windows ではメイリオを使い、UI 向けの Yu Gothic UI はメイリオがない場合の予備にする
+const JAPANESE_FONTS =
+  "'Hiragino Sans', 'Hiragino Kaku Gothic ProN', Meiryo, 'Yu Gothic UI'";
+const FALLBACK_FONTS = `${JAPANESE_FONTS}, system-ui, sans-serif`;
+
 export const fonts = {
-  heading: "'Outfit', 'Noto Sans JP', system-ui, sans-serif",
-  body: "'IBM Plex Sans', 'Noto Sans JP', system-ui, sans-serif",
+  heading: `'Outfit', ${FALLBACK_FONTS}`,
+  body: `'IBM Plex Sans', ${FALLBACK_FONTS}`,
 } as const;
 
 export const breakpoints = {

@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { fonts } from "../../styles/theme";
 
 const ROW_HEIGHT = 28;
 const SIDEBAR_WIDTH = 200;
@@ -153,7 +154,7 @@ export default function RekordboxPlaylistMock() {
               y={itemY + 14}
               fill="rgba(255, 255, 255, 0.72)"
               fontSize="10"
-              fontFamily="'IBM Plex Sans', 'Noto Sans JP', system-ui, sans-serif"
+              fontFamily={fonts.body}
             >
               {menuItem.label}
             </text>
@@ -183,7 +184,7 @@ export default function RekordboxPlaylistMock() {
           fill="rgba(255, 255, 255, 0.95)"
           fontSize="10"
           fontWeight="500"
-          fontFamily="'IBM Plex Sans', 'Noto Sans JP', system-ui, sans-serif"
+          fontFamily={fonts.body}
         >
           プレイリストに追加
         </text>
@@ -203,7 +204,7 @@ export default function RekordboxPlaylistMock() {
           y={MENU_Y + 94}
           fill="rgba(255, 255, 255, 0.72)"
           fontSize="10"
-          fontFamily="'IBM Plex Sans', 'Noto Sans JP', system-ui, sans-serif"
+          fontFamily={fonts.body}
         >
           プレイリストから削除
         </text>

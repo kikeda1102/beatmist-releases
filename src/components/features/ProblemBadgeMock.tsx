@@ -1,4 +1,5 @@
 import styled, { keyframes } from "styled-components";
+import { fonts } from "../../styles/theme";
 
 const ROW_HEIGHT = 32;
 const HEADER_Y = 52;
@@ -259,7 +260,7 @@ export default function ProblemBadgeMock() {
           y="291"
           fill="rgba(255, 255, 255, 0.6)"
           fontSize="9"
-          fontFamily="'IBM Plex Sans', 'Noto Sans JP', system-ui, sans-serif"
+          fontFamily={fonts.body}
         >
           CDJ-3000: WAV 32 bit / 96 kHz は非対応です。24 bit に変換しますか？
         </text>
