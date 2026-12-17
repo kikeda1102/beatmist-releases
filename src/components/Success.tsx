@@ -13,6 +13,7 @@ import {
   ErrorDetail,
 } from "./shared/CardPage";
 import { TranslationProvider, useTranslation } from "../i18n";
+import SuccessDownload from "./SuccessDownload";
 
 const KeyLabel = styled.p`
   font-size: 0.875rem;
@@ -193,7 +194,10 @@ function SuccessContent() {
             </Warning>
 
             <Steps>
-              <li>{t("BeatMist をダウンロードしてインストール")}</li>
+              <li>
+                {t("BeatMist をダウンロードしてインストール")}
+                <SuccessDownload />
+              </li>
               <li>{t("設定 → ライセンス を開く")}</li>
               <li>{t("キーを貼り付けて「アクティベート」をクリック")}</li>
             </Steps>
