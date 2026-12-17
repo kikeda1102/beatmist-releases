@@ -9,8 +9,8 @@ import {
   isProPurchase,
   proProductIds,
   sendLicenseEmail,
-  stripePaymentUrl,
 } from "../lib/license";
+import { buildPurchaseNotification } from "../lib/purchaseNotification";
 import { sendEmail } from "../lib/sendEmail";
 
 // 成功ページへ遷移した直後の取得を想定した期限。URL が履歴やログに残っても、あとからキーを引けないようにする
@@ -98,19 +98,14 @@ export async function onRequestGet({
         console.error("[License] Failed to send customer email:", errorName(err));
       }
 
+      // テストモードの購入は、管理者の受信箱に知らせない
+      if (!session.livemode) return;
       try {
-        await sendEmail(
-          env.RESEND_API_KEY,
-          FROM_EMAIL,
-          env.CONTACT_TO_EMAIL,
-          "【BeatMist】新規ライセンス購入",
-          [
-            "新しい BeatMist Pro ライセンスが購入されました。",
-            "誰が購入したかは、Stripe の管理画面の支払いのページで確かめてください。",
-            "",
-            `Stripe の支払いのページ: ${stripePaymentUrl(session) ?? "なし（PaymentIntent がありません）"}`,
-          ].join("\n"),
-        );
+        const { subject, text } = buildPurchaseNotification(session);
+        await sendEmail(env.RESEND_API_KEY, FROM_EMAIL, env.CONTACT_TO_EMAIL, subject, text, {
+          // 成功ページの読み込みが重なっても、通知は 1 通にする
+          idempotencyKey: `purchase-notification/${session.id}`,
+        });
       } catch (err) {
         console.error("[License] Failed to send admin notification:", errorName(err));
       }

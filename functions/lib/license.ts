@@ -29,7 +29,9 @@ export interface StripeSession {
     email?: string;
   };
   line_items?: {
-    data: Array<{ price?: { product?: string } | null }>;
+    data: Array<{
+      price?: { product?: string; recurring?: { interval?: string } | null } | null;
+    }>;
   };
 }
 
@@ -83,12 +85,6 @@ export const proProductIds = (env: LicenseEnv): string[] =>
   [env.STRIPE_PRODUCT_ID, env.STRIPE_SUBSCRIPTION_PRODUCT_ID].filter(
     (id): id is string => typeof id === "string" && id !== "",
   );
-
-// 購入者のメールアドレスは Stripe に残るので、管理者は Stripe の管理画面で誰が買ったかを確かめる
-export const stripePaymentUrl = (session: StripeSession): string | null =>
-  session.payment_intent
-    ? `https://dashboard.stripe.com/${session.livemode ? "" : "test/"}payments/${session.payment_intent}`
-    : null;
 
 const keygenHeaders = (env: LicenseEnv): Record<string, string> => ({
   Authorization: `Bearer ${env.KEYGEN_API_TOKEN}`,

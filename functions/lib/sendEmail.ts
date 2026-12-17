@@ -4,11 +4,11 @@ export async function sendEmail(
   to: string,
   subject: string,
   text: string,
-  replyTo?: string,
+  options: { replyTo?: string; idempotencyKey?: string } = {},
 ): Promise<boolean> {
   const body: Record<string, unknown> = { from, to, subject, text };
-  if (replyTo) {
-    body.reply_to = replyTo;
+  if (options.replyTo) {
+    body.reply_to = options.replyTo;
   }
 
   const res = await fetch("https://api.resend.com/emails", {
@@ -16,6 +16,9 @@ export async function sendEmail(
     headers: {
       Authorization: `Bearer ${apiKey}`,
       "Content-Type": "application/json",
+      ...(options.idempotencyKey
+        ? { "Idempotency-Key": options.idempotencyKey }
+        : {}),
     },
     body: JSON.stringify(body),
   });
