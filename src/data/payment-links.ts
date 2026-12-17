@@ -1,8 +1,8 @@
 /**
- * 月額・年額の Payment Link。
- * いまはテストモードのリンクで、本番の Stripe の設定のあとに、本番のリンクへ差し替える
+ * 月額・年額の Payment Link（本番）。
+ * ローカルで購入を試すときは、テストモードのリンクに置き換える
  */
 export const PAYMENT_LINKS = {
-  monthly: "https://buy.stripe.com/test_dRmbIU1m84V7asMdkgc3m01",
-  yearly: "https://buy.stripe.com/test_28E00c5CogDPeJ22FCc3m02",
+  monthly: "https://buy.stripe.com/14A5kw8X16ITe3xcJhdMI02",
+  yearly: "https://buy.stripe.com/6oU3coddh8R15x17oXdMI03",
 } as const;
