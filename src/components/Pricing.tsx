@@ -1,3 +1,4 @@
+import { useState } from "react";
 import styled, { css } from "styled-components";
 import { colors, fonts, media, spacing } from "../styles/theme";
 import { pricing, pricingTiers } from "../data/content";
@@ -41,11 +42,11 @@ const Grid = styled.div`
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.5rem;
-  max-width: 1080px;
+  max-width: 900px;
   margin: 0 auto;
 
   ${media.md} {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
   }
 `;
 
@@ -180,48 +181,189 @@ const FeatureItem = styled.li`
   }
 `;
 
+const Segmented = styled.div`
+  display: inline-flex;
+  padding: 0.25rem;
+  margin-bottom: 1rem;
+  border: 1px solid ${colors.border};
+  border-radius: 0.5rem;
+  background: ${colors.bgSecondary};
+`;
+
+const SegmentButton = styled.button<{ $active: boolean }>`
+  border: 0;
+  border-radius: 0.375rem;
+  padding: 0.375rem 1.25rem;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: ${({ $active }) => ($active ? colors.bgPrimary : colors.textSecondary)};
+  background: ${({ $active }) => ($active ? colors.accent : "transparent")};
+`;
+
+const OptionRow = styled.div`
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+
+  ${media.sm} {
+    grid-template-columns: repeat(2, 1fr);
+  }
+`;
+
+const OptionBox = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  border: 1px solid ${colors.border};
+  border-radius: 0.5rem;
+  background: ${colors.bgSecondary};
+`;
+
+const OptionLabel = styled.span`
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: ${colors.textSecondary};
+`;
+
+const OptionPrice = styled.div`
+  font-family: ${fonts.heading};
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: ${colors.textPrimary};
+  line-height: 1.2;
+`;
+
+const OptionNote = styled.p`
+  flex-grow: 1;
+  font-size: 0.8125rem;
+  color: ${colors.textSecondary};
+  line-height: 1.6;
+`;
+
+type PricingLayout = "toggle" | "dual";
+
+const layout: PricingLayout =
+  import.meta.env.PUBLIC_PRICING_LAYOUT === "dual" ? "dual" : "toggle";
+
+type Tier = (typeof pricingTiers)[number];
+type Option = NonNullable<Tier["billingOptions"]>[number];
+
+function BillingToggle({
+  options,
+  selected,
+  onSelect,
+}: {
+  options: readonly Option[];
+  selected: Option;
+  onSelect: (id: Option["id"]) => void;
+}) {
+  const { t } = useTranslation();
+  return (
+    <>
+      <Segmented role="group">
+        {options.map((o) => (
+          <SegmentButton
+            key={o.id}
+            type="button"
+            $active={o.id === selected.id}
+            aria-pressed={o.id === selected.id}
+            onClick={() => onSelect(o.id)}
+          >
+            {t(o.label)}
+          </SegmentButton>
+        ))}
+      </Segmented>
+      <Price>
+        {selected.price}
+        <PriceNote>{t(selected.unit)}</PriceNote>
+      </Price>
+      {selected.id === "yearly" ? (
+        <ComparisonBadge>{t(selected.note)}</ComparisonBadge>
+      ) : (
+        <CardNote>{t(selected.note)}</CardNote>
+      )}
+    </>
+  );
+}
+
+function BillingOptionBoxes({ options }: { options: readonly Option[] }) {
+  const { t } = useTranslation();
+  return (
+    <OptionRow>
+      {options.map((o) => (
+        <OptionBox key={o.id}>
+          <OptionLabel>{t(o.label)}</OptionLabel>
+          <OptionPrice>
+            {o.price}
+            <PriceNote>{t(o.unit)}</PriceNote>
+          </OptionPrice>
+          <OptionNote>{t(o.note)}</OptionNote>
+          <Button href={o.cta.href} variant={o.id === "yearly" ? "primary" : "secondary"}>
+            {t(o.cta.label)}
+          </Button>
+        </OptionBox>
+      ))}
+    </OptionRow>
+  );
+}
+
 export default function Pricing() {
   const { t } = useTranslation();
+  const [selectedId, setSelectedId] = useState<Option["id"]>("yearly");
 
   return (
     <Section id="pricing">
       <Container>
         <SectionTitle>{t(pricing.title)}</SectionTitle>
-        <SectionDescription>
-          {t(pricing.description)}
-        </SectionDescription>
+        <SectionDescription>{t(pricing.description)}</SectionDescription>
         <Grid>
-          {pricingTiers.map((tier) => (
-            <Card key={tier.name} $recommended={tier.recommended}>
-              <CardHeader>
-                <TierNameRow>
-                  <TierName>{tier.name}</TierName>
-                </TierNameRow>
-                <Price>
-                  {tier.price}
-                  {tier.priceNote && <PriceNote>{t(tier.priceNote)}</PriceNote>}
-                </Price>
-                {tier.comparison && (
-                  <ComparisonBadge>{t(tier.comparison)}</ComparisonBadge>
+          {pricingTiers.map((tier) => {
+            const options = tier.billingOptions;
+            const selected =
+              options?.find((o) => o.id === selectedId) ?? options?.[0];
+            return (
+              <Card key={tier.name} $recommended={tier.recommended}>
+                <CardHeader>
+                  <TierNameRow>
+                    <TierName>{tier.name}</TierName>
+                  </TierNameRow>
+                  {options && selected && layout === "toggle" ? (
+                    <BillingToggle
+                      options={options}
+                      selected={selected}
+                      onSelect={setSelectedId}
+                    />
+                  ) : options ? null : (
+                    <Price>{tier.price}</Price>
+                  )}
+                  <TierDescription $highlighted={tier.recommended}>
+                    {t(tier.description)}
+                  </TierDescription>
+                </CardHeader>
+                {options && layout === "dual" && (
+                  <BillingOptionBoxes options={options} />
                 )}
-                <TierDescription $highlighted={tier.recommended}>
-                  {t(tier.description)}
-                </TierDescription>
-                {tier.note && <CardNote>{t(tier.note)}</CardNote>}
-              </CardHeader>
-              <FeatureList>
-                {tier.features.map((feature) => (
-                  <FeatureItem key={feature}>{t(feature)}</FeatureItem>
-                ))}
-              </FeatureList>
-              <Button
-                href={tier.cta.href}
-                variant={tier.recommended ? "primary" : "secondary"}
-              >
-                {t(tier.cta.label)}
-              </Button>
-            </Card>
-          ))}
+                <FeatureList>
+                  {tier.features.map((feature) => (
+                    <FeatureItem key={feature}>{t(feature)}</FeatureItem>
+                  ))}
+                </FeatureList>
+                {options && selected && layout === "toggle" ? (
+                  <Button href={selected.cta.href} variant="primary">
+                    {t(selected.cta.label)}
+                  </Button>
+                ) : options ? null : (
+                  <Button href={tier.cta.href} variant="secondary">
+                    {t(tier.cta.label)}
+                  </Button>
+                )}
+              </Card>
+            );
+          })}
         </Grid>
         <Notice>
           {t(pricing.notice)}{" "}

@@ -226,7 +226,7 @@ export const faq: Faq = {
     {
       question: "いつでも解約できますか？",
       answer:
-        "はい。設定画面からいつでも解約できます。解約したあとも、支払い済みの期間は Pro を使えます。詳しくは{subscription}をご覧ください。",
+        "はい。設定画面からいつでも解約できます。解約したあとも、支払い済みの期間の終わりまで Pro ライセンスが有効です。詳しくは{subscription}をご覧ください。",
       links: {
         subscription: { label: "サブスクリプションについて", href: "/docs/subscription" },
       },
@@ -241,12 +241,20 @@ export const download = {
   githubRepo: "kikeda1102/beatmist-releases",
 } as const;
 
+interface BillingOption {
+  readonly id: "monthly" | "yearly";
+  readonly label: string;
+  readonly price: string;
+  readonly unit: string;
+  readonly note: string;
+  readonly cta: { readonly label: string; readonly href: string };
+}
+
 interface PricingTier {
   readonly name: string;
   readonly price: string;
   readonly priceNote: string;
-  readonly comparison?: string;
-  readonly note?: string;
+  readonly billingOptions?: readonly BillingOption[];
   readonly description: string;
   readonly features: readonly string[];
   readonly recommended: boolean;
@@ -256,7 +264,7 @@ interface PricingTier {
 export const pricing = {
   title: "料金プラン",
   description:
-    "基本機能は無料です。大量の曲の変換や、rekordbox のプレイリストとマイタグの一括編集には、Pro をお使いください。月額と年額があり、いつでも解約できます。",
+    "基本機能は無料です。大量の曲の変換や、rekordbox のプレイリストとマイタグの一括編集には、Pro ライセンスが必要です。月額と年額があり、いつでも解約できます。",
   notice:
     "価格は税込です。月額と年額は、解約するまで自動で更新されます。",
   noticeLink: { label: "解約やプランの切り替えについて", href: "/docs/subscription" },
@@ -285,24 +293,31 @@ export const pricingTiers: readonly PricingTier[] = [
     cta: { label: "無料で始める", href: "/#download" },
   },
   {
-    name: "Pro 月額",
-    price: "¥980",
-    priceNote: "毎月",
-    note: "必要な月だけ契約できます。いつでも解約できます。",
-    description: "Freeプランの全機能に加え、以下の機能が利用可能に",
-    features: PRO_FEATURES_LIST,
-    recommended: false,
-    cta: { label: "月額で購入", href: "/#pricing" },
-  },
-  {
-    name: "Pro 年額",
-    price: "¥3,980",
-    priceNote: "毎年",
-    comparison: "月額の約 4 か月分で、1 年間使えます",
+    name: "Pro",
+    price: "",
+    priceNote: "",
     description: "Freeプランの全機能に加え、以下の機能が利用可能に",
     features: PRO_FEATURES_LIST,
     recommended: true,
-    cta: { label: "年額で購入", href: "/#pricing" },
+    cta: { label: "", href: "" },
+    billingOptions: [
+      {
+        id: "monthly",
+        label: "月額",
+        price: "¥980",
+        unit: "毎月",
+        note: "必要な月だけ契約できます。いつでも解約できます。",
+        cta: { label: "月額で購入", href: "/#pricing" },
+      },
+      {
+        id: "yearly",
+        label: "年額",
+        price: "¥3,980",
+        unit: "毎年",
+        note: "月額の約 4 か月分で、1 年間使えます",
+        cta: { label: "年額で購入", href: "/#pricing" },
+      },
+    ],
   },
 ];
 

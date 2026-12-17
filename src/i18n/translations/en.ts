@@ -87,21 +87,21 @@ const en: Record<string, string> = {
     "rekordbox playlist & MyTag batch editing",
   rekordbox互換: "rekordbox compatible",
   優先サポート: "Priority support",
-  "Pro 月額": "Pro Monthly",
-  "Pro 年額": "Pro Yearly",
+  月額: "Monthly",
+  年額: "Yearly",
   毎月: "per month",
   毎年: "per year",
   "必要な月だけ契約できます。いつでも解約できます。":
     "Subscribe only for the months you need. Cancel any time.",
   "月額の約 4 か月分で、1 年間使えます": "One year for about four months of the monthly price",
-  "基本機能は無料です。大量の曲の変換や、rekordbox のプレイリストとマイタグの一括編集には、Pro をお使いください。月額と年額があり、いつでも解約できます。":
-    "Basic features are free. Use Pro to convert many tracks at once or edit rekordbox playlists and My Tags in bulk. Choose monthly or yearly, and cancel any time.",
+  "基本機能は無料です。大量の曲の変換や、rekordbox のプレイリストとマイタグの一括編集には、Pro ライセンスが必要です。月額と年額があり、いつでも解約できます。":
+    "Basic features are free. A Pro license is required to convert many tracks at once or edit rekordbox playlists and My Tags in bulk. Choose monthly or yearly, and cancel any time.",
   "価格は税込です。月額と年額は、解約するまで自動で更新されます。":
     "Prices include tax. Monthly and yearly plans renew automatically until you cancel.",
   解約やプランの切り替えについて: "About canceling and switching plans",
   "いつでも解約できますか？": "Can I cancel at any time?",
-  "はい。設定画面からいつでも解約できます。解約したあとも、支払い済みの期間は Pro を使えます。詳しくは{subscription}をご覧ください。":
-    "Yes. You can cancel at any time from Settings. After canceling, you can keep using Pro until the end of the period you paid for. See {subscription} for details.",
+  "はい。設定画面からいつでも解約できます。解約したあとも、支払い済みの期間の終わりまで Pro ライセンスが有効です。詳しくは{subscription}をご覧ください。":
+    "Yes. You can cancel at any time from Settings. After canceling, your Pro license stays active until the end of the period you paid for. See {subscription} for details.",
   サブスクリプションについて: "About subscriptions",
   "月額と年額の Pro の解約、プランの切り替え、支払いに失敗したとき、払い戻しについて説明します。":
     "How to cancel monthly and yearly Pro, switch plans, what happens when a payment fails, and refunds.",
@@ -110,8 +110,8 @@ const en: Record<string, string> = {
   解約: "Canceling",
   "設定画面の「サブスクリプションを管理」を開くと、いつでも解約できます。":
     "You can cancel at any time from \"Manage subscription\" in Settings.",
-  "解約しても、支払い済みの期間の終わりまでは Pro を使えます。期間が終わると Free プランに戻ります。":
-    "Even after canceling, you can use Pro until the end of the period you paid for. After that, you return to the Free plan.",
+  "解約しても、支払い済みの期間の終わりまで Pro ライセンスが有効です。期間が終わると Free プランに戻ります。":
+    "Even after canceling, your Pro license stays active until the end of the period you paid for. After that, you return to the Free plan.",
   月額と年額の切り替え: "Switching between monthly and yearly",
   "「サブスクリプションを管理」から切り替えられます。":
     "You can switch from \"Manage subscription\".",
@@ -120,10 +120,10 @@ const en: Record<string, string> = {
   "年額から月額への切り替えは、年額の期間が終わる日に反映されます。":
     "Switching from yearly to monthly takes effect on the day the yearly period ends.",
   支払いに失敗したとき: "When a payment fails",
-  "カードの期限切れなどで更新の支払いに失敗すると、決済サービスが自動で再試行します。再試行のあいだは、猶予として Pro を使えます。":
-    "If a renewal payment fails, for example because a card has expired, the payment service retries automatically. You can keep using Pro during the grace period.",
-  "猶予が過ぎても支払いを確認できないときは、Free プランに戻ります。「サブスクリプションを管理」で支払い方法を更新すると、Pro を再び使えます。":
-    "If the payment still cannot be confirmed after the grace period, you return to the Free plan. Update your payment method in \"Manage subscription\" to use Pro again.",
+  "カードの期限切れなどで更新の支払いに失敗すると、決済サービスが自動で再試行します。再試行のあいだは、猶予として Pro ライセンスが有効です。":
+    "If a renewal payment fails, for example because a card has expired, the payment service retries automatically. Your Pro license stays active during the grace period.",
+  "猶予が過ぎても支払いを確認できないときは、Free プランに戻ります。「サブスクリプションを管理」で支払い方法を更新すると、Pro ライセンスが再び有効となります。":
+    "If the payment still cannot be confirmed after the grace period, you return to the Free plan. Update your payment method in \"Manage subscription\" to reactivate your Pro license.",
   "契約が続くあいだは、同じキーを使えます。月額と年額を切り替えても変わりません。":
     "While your subscription continues, you can keep using the same key. It does not change when you switch between monthly and yearly.",
   払い戻し: "Refunds",
