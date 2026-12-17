@@ -129,8 +129,8 @@ const en: Record<string, string> = {
   払い戻し: "Refunds",
   "支払い済みの料金の払い戻しは、原則として行っていません。商品に重大な不具合がある場合は、お問い合わせフォームからご連絡ください。":
     "We do not refund payments in principle. If the product has a serious defect, please contact us through the contact form.",
-  月額で購入: "Buy monthly",
-  年額で購入: "Buy yearly",
+  "月額 ¥980 で購入": "Buy monthly for ¥980",
+  "年額 ¥3,980 で購入": "Buy yearly for ¥3,980",
   "請求と解約は、設定画面の「サブスクリプションを管理」から行えます。":
     "You can manage billing and cancel from \"Manage subscription\" in Settings.",
   無料で始める: "Get Started Free",

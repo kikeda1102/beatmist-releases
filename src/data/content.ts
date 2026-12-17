@@ -308,7 +308,7 @@ export const pricingTiers: readonly PricingTier[] = [
         price: "¥980",
         unit: "毎月",
         note: "必要な月だけ契約できます。いつでも解約できます。",
-        cta: { label: "月額で購入", href: PAYMENT_LINKS.monthly },
+        cta: { label: "月額 ¥980 で購入", href: PAYMENT_LINKS.monthly },
       },
       {
         id: "yearly",
@@ -316,7 +316,7 @@ export const pricingTiers: readonly PricingTier[] = [
         price: "¥3,980",
         unit: "毎年",
         note: "月額の約 4 か月分で、1 年間使えます",
-        cta: { label: "年額で購入", href: PAYMENT_LINKS.yearly },
+        cta: { label: "年額 ¥3,980 で購入", href: PAYMENT_LINKS.yearly },
       },
     ],
   },
