@@ -9,6 +9,9 @@ const DOWNLOAD_LINKS = [
   { label: "macOS 版（Apple Silicon）をダウンロード", url: `${SITE_URL}/download/mac` },
 ];
 
+// Outlook は CSS の max-width を読まないので、width 属性を本文の列の幅に収める
+const MAX_IMAGE_WIDTH = 520;
+
 const DOWNLOAD_STEP = "BeatMist をダウンロードしてインストール";
 const OPEN_SETTINGS_STEP = "アプリの右上にある歯車のボタンから設定を開く";
 const ACTIVATE_STEP =
@@ -81,7 +84,7 @@ const stepImage = (
   image: (typeof ACTIVATION_IMAGES)[keyof typeof ACTIVATION_IMAGES],
   alt: string,
 ): string =>
-  `<img src="${SITE_URL}${image.path}" alt="${alt}" width="${image.width}" style="display:block;width:100%;max-width:${image.width}px;height:auto;margin:8px 0 4px;border-radius:8px;">`;
+  `<img src="${SITE_URL}${image.path}" alt="${alt}" width="${Math.min(image.width, MAX_IMAGE_WIDTH)}" style="display:block;width:100%;max-width:${image.width}px;height:auto;margin:8px 0 4px;border-radius:8px;">`;
 
 const step = (content: string): string => `<li style="margin:0 0 20px;">${content}</li>`;
 
