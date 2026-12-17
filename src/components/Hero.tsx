@@ -8,16 +8,15 @@ import { hero } from "../data/content";
 import { useTranslation } from "../i18n";
 import Lightbox from "./shared/Lightbox";
 
+// 合成だけで描ける opacity と transform を動かす。filter などを足すと毎フレーム描き直しになり、動きがカクつく
 const heroElementIn = keyframes`
   from {
     opacity: 0;
     transform: translateY(16px);
-    filter: blur(4px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
-    filter: blur(0);
   }
 `;
 
@@ -31,7 +30,6 @@ const heroEntrance = (delay: number, duration: number) => css`
     opacity: 1;
     animation: none;
     transform: none;
-    filter: none;
   }
 `;
 
@@ -405,6 +403,7 @@ export default function Hero() {
           sizes="100vw"
         />
         <img
+          data-fade-in="hero-bg-ready"
           src="/images/hero-bg.webp"
           alt=""
           width={1920}
@@ -418,6 +417,7 @@ export default function Hero() {
       <Container>
         <HeadlineWrapper>
           <AppIconBg
+            data-fade-in="hero-icon-ready"
             sizes={APP_ICON_SIZES}
             srcSet={webpSrcSet(APP_ICON_BASE, APP_ICON_WIDTHS)}
             src={`${APP_ICON_BASE}-880w.webp`}
