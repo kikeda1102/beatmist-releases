@@ -149,7 +149,16 @@ const ogImageUrl = new URL(site.ogImage, site.url).href;
 
       [data-hero-bg="picture"] {
         z-index: 1;
+      }
+
+      /* 画像のデコードが終わる前にフェードを始めると、途中で画像が突然現れる */
+      [data-hero-bg="picture"],
+      [data-fade-in="hero-icon-ready"] {
         opacity: 0;
+      }
+
+      .hero-bg-ready [data-hero-bg="picture"],
+      .hero-icon-ready [data-fade-in="hero-icon-ready"] {
         animation: hero-bg-in 1000ms cubic-bezier(0.16, 1, 0.3, 1) both;
       }
 
@@ -172,14 +181,33 @@ const ogImageUrl = new URL(site.ogImage, site.url).href;
       }
 
       @media (prefers-reduced-motion: reduce) {
-        [data-hero-bg="picture"] {
+        [data-hero-bg="picture"],
+        [data-fade-in="hero-icon-ready"] {
           opacity: 1;
-          animation: none;
+          animation: none !important;
         }
       }
     </style>
   </head>
   <body>
     <slot />
+    <noscript>
+      <style>
+        [data-hero-bg="picture"],
+        [data-fade-in="hero-icon-ready"] {
+          opacity: 1 !important;
+        }
+      </style>
+    </noscript>
+    <script is:inline>
+      // React の読み込みを待たずに始めたいので inline で書く。React が管理しない html にクラスを足す
+      document.querySelectorAll("img[data-fade-in]").forEach(function (img) {
+        var show = function () {
+          document.documentElement.classList.add(img.dataset.fadeIn);
+        };
+        if (img.decode) img.decode().then(show, show);
+        else show();
+      });
+    </script>
   </body>
 </html>

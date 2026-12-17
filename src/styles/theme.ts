@@ -19,7 +19,8 @@ export const colors = {
 } as const;
 
 // 日本語は Web フォントを読み込まず、端末のフォントを名前で指定する。
-// Windows は游ゴシックの Regular が細くかすれて表示されるため、游ゴシックは指定せず、メイリオを先に置く
+// 游ゴシック（Yu Gothic）は Windows で Regular が細くかすれて表示されるため指定しない。
+// Windows ではメイリオを使い、UI 向けの Yu Gothic UI はメイリオがない場合の予備にする
 const JAPANESE_FONTS =
   "'Hiragino Sans', 'Hiragino Kaku Gothic ProN', Meiryo, 'Yu Gothic UI'";
 const FALLBACK_FONTS = `${JAPANESE_FONTS}, system-ui, sans-serif`;
