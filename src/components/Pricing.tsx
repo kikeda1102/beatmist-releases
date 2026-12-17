@@ -206,9 +206,6 @@ export default function Pricing() {
               </FeatureList>
               <Button
                 href={tier.cta.href}
-                disabledReason={
-                  tier.cta.disabledReason && t(tier.cta.disabledReason)
-                }
                 variant={tier.recommended ? "primary" : "secondary"}
               >
                 {t(tier.cta.label)}
