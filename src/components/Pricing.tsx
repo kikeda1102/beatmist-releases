@@ -138,6 +138,16 @@ const CardNote = styled.p`
   margin-top: 0.75rem;
 `;
 
+// 月額と年額の説明を同じ場所に重ね、高いほうの高さを常に確保する。切り替えてもカードの高さと下の要素の位置が変わらないようにするため
+const NoteStack = styled.div`
+  display: grid;
+`;
+
+const NoteSlot = styled.div<{ $visible: boolean }>`
+  grid-area: 1 / 1;
+  visibility: ${({ $visible }) => ($visible ? "visible" : "hidden")};
+`;
+
 const Notice = styled.p`
   font-size: 0.875rem;
   color: ${colors.textSecondary};
@@ -148,6 +158,8 @@ const Notice = styled.p`
 `;
 
 const NoticeLink = styled.a`
+  /* リンクの文言の途中で折り返さず、入りきらないときはまとめて次の行に送る */
+  display: inline-block;
   color: ${colors.accent};
   text-decoration: none;
 
@@ -234,11 +246,17 @@ function BillingToggle({
         {selected.price}
         <PriceNote>{t(selected.unit)}</PriceNote>
       </Price>
-      {selected.id === "yearly" ? (
-        <ComparisonBadge>{t(selected.note)}</ComparisonBadge>
-      ) : (
-        <CardNote>{t(selected.note)}</CardNote>
-      )}
+      <NoteStack>
+        {options.map((o) => (
+          <NoteSlot key={o.id} $visible={o.id === selected.id}>
+            {o.id === "yearly" ? (
+              <ComparisonBadge>{t(o.note)}</ComparisonBadge>
+            ) : (
+              <CardNote>{t(o.note)}</CardNote>
+            )}
+          </NoteSlot>
+        ))}
+      </NoteStack>
     </>
   );
 }
