@@ -48,6 +48,7 @@ These Terms of Service ("Terms") set forth the conditions for using BeatMist ("t
    - Technical issues preventing the Software from functioning properly
    - License Key not received or unable to authenticate
 3. Refund eligibility will be determined on a case-by-case basis.
+4. You may cancel your subscription at any time. If you cancel, your Pro license remains active until the end of the period you have already paid for. As a general rule, payments already made are not refunded.
 
 ## 7. Privacy
 
