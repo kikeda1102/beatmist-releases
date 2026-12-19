@@ -78,7 +78,7 @@ These Terms of Service ("Terms") set forth the conditions for using BeatMist ("t
 ## 10. Intellectual Property
 
 1. Copyright and other intellectual property rights in the Software belong to the Developer.
-2. Modification, decompilation, and reverse engineering of the Software are prohibited.
+2. Modification, decompilation, and reverse engineering of the Software are prohibited (except for its open-source software portions).
 3. rekordbox is a registered trademark of AlphaTheta Corporation. Other trademarks belong to their respective owners.
 4. The Software includes open-source software. License details are available in the "License Information" section within the app.
 
