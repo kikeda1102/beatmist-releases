@@ -805,7 +805,7 @@ const en: Record<string, string> = {
     "\"Split titles into artist and track name\"",
   "「AIFF に変換して」":
     "\"Convert to AIFF\"",
-  "入力欄の上には、対象の曲に当てはまる作業の候補が曲数つきで表示されます。候補を押すと、数えた曲を対象に依頼を送ります。当てはまる曲がない候補は表示されません。候補の例です。":
+  "入力欄の上には、対象の曲に当てはまる作業の候補が曲数つきで表示されます。候補を押すと、数えた曲を対象に依頼が送信されます。当てはまる曲がない候補は表示されません。候補の例です。":
     "Above the input box, BeatMist AI suggests tasks that apply to the tracks in scope, with the number of tracks. Press a suggestion to send that request for the counted tracks. A suggestion is not shown when no track applies. Example suggestions:",
   "「CDJ-3000 で再生できない 4 曲を AIFF に変換して」（機種と変換先は設定に従います）":
     "\"Convert the tracks that CDJ-3000 can't play to AIFF (4)\" (the player model and target format follow your settings)",
