@@ -773,8 +773,12 @@ const en: Record<string, string> = {
     "Using it is optional. No track information is sent until you turn it on, and your audio is never sent.",
   "BeatMist AI の詳しい説明を見る":
     "Learn more about BeatMist AI",
-  "2 曲のタイトルをアーティスト名と曲名に分けて":
-    "Split titles into artist and track name (2 tracks)",
+  "BeatMist AI がタイトルをアーティスト名と曲名に分ける提案を作り、曲の一覧で変更前と変更後を確認している画面":
+    "BeatMist AI proposes splitting titles into artist and track name, and the track list shows the values before and after",
+  "画像を読み込めませんでした。":
+    "The image could not be loaded.",
+  "再読み込み":
+    "Reload",
   "提案を確認して「適用」を押すと書き換わります。":
     "Review the proposal, then press Apply to write the changes.",
   "BeatMist AI（毎月 500 クレジット）":

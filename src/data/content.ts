@@ -243,13 +243,12 @@ export const aiIntro = {
     "使うかどうかはご自身で選べます。有効にするまで曲の情報は送信されず、有効にしたあとも音源は送信されません。",
   ],
   link: { label: "BeatMist AI の詳しい説明を見る", href: "/docs/ai" },
-  example: {
-    request: "2 曲のタイトルをアーティスト名と曲名に分けて",
-    changes: [
-      { artist: "Sample Artist", title: "Night Drive" },
-      { artist: "Demo Unit", title: "Blue Hour" },
-    ],
+  // 実際の画面の写し。文字が読めるように、幅の狭い画面には別に切り抜いた画像を出す
+  screenshot: {
+    alt: "BeatMist AI がタイトルをアーティスト名と曲名に分ける提案を作り、曲の一覧で変更前と変更後を確認している画面",
     caption: "提案を確認して「適用」を押すと書き換わります。",
+    wide: { width: 1917, height: 1004 },
+    narrow: { width: 744, height: 1307 },
   },
 } as const;
 

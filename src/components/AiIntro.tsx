@@ -2,6 +2,7 @@ import styled from "styled-components";
 import { colors, fonts, media, spacing } from "../styles/theme";
 import { aiIntro } from "../data/content";
 import { useTranslation } from "../i18n";
+import LoadingPicture from "./shared/LoadingPicture";
 
 const Section = styled.section`
   padding: ${spacing.sectionPadding} 1.5rem;
@@ -34,30 +35,21 @@ const Description = styled.p`
   margin-bottom: 3rem;
 `;
 
-const Columns = styled.div`
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 2rem;
-  align-items: center;
-
-  ${media.md} {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 3rem;
-  }
-`;
-
 const Points = styled.ul`
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  max-width: 640px;
+  margin: 0 auto;
   padding-left: 1.25rem;
   color: ${colors.textSecondary};
   line-height: 1.7;
 `;
 
 const MoreLink = styled.a`
-  display: inline-block;
-  margin-top: 1.5rem;
+  display: block;
+  width: fit-content;
+  margin: 1.5rem auto 0;
   font-weight: 500;
   color: ${colors.accent};
 
@@ -66,76 +58,44 @@ const MoreLink = styled.a`
   }
 `;
 
-const Example = styled.figure`
-  background-color: ${colors.bgCard};
-  border: 1px solid ${colors.border};
-  border-radius: 0.75rem;
-  padding: 1.25rem;
-  font-size: 0.875rem;
-`;
-
-const Request = styled.p`
-  width: fit-content;
-  margin: 0 0 1rem auto;
-  padding: 0.5rem 0.75rem;
-  border-radius: 0.75rem;
-  background: ${colors.accentSubtle};
-  color: ${colors.textPrimary};
-`;
-
-const Change = styled.div`
-  padding: 0.75rem 0;
-  border-top: 1px solid ${colors.border};
-`;
-
-const Before = styled.p`
-  color: ${colors.textMuted};
-`;
-
-const After = styled.p`
-  color: ${colors.textPrimary};
+const Figure = styled.figure`
+  margin: 3rem 0 0;
 `;
 
 const Caption = styled.figcaption`
-  padding-top: 0.75rem;
-  border-top: 1px solid ${colors.border};
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
   color: ${colors.textSecondary};
+  text-align: center;
 `;
 
 export default function AiIntro() {
-  const { t } = useTranslation();
+  const { t, locale } = useTranslation();
+  const { screenshot } = aiIntro;
+  const base = `/images/ai/proposal-${locale}`;
 
   return (
     <Section id="ai">
       <Container>
         <SectionTitle>BeatMist AI</SectionTitle>
         <Description>{t(aiIntro.description)}</Description>
-        <Columns>
-          <div>
-            <Points>
-              {aiIntro.points.map((point) => (
-                <li key={point}>{t(point)}</li>
-              ))}
-            </Points>
-            <MoreLink href={aiIntro.link.href}>
-              {t(aiIntro.link.label)} &rarr;
-            </MoreLink>
-          </div>
-          <Example>
-            <Request>{t(aiIntro.example.request)}</Request>
-            {aiIntro.example.changes.map(({ title, artist }) => (
-              <Change key={title}>
-                <Before>
-                  Title: {artist} - {title}
-                </Before>
-                <After>
-                  Artist: {artist} / Title: {title}
-                </After>
-              </Change>
-            ))}
-            <Caption>{t(aiIntro.example.caption)}</Caption>
-          </Example>
-        </Columns>
+        <Points>
+          {aiIntro.points.map((point) => (
+            <li key={point}>{t(point)}</li>
+          ))}
+        </Points>
+        <MoreLink href={aiIntro.link.href}>
+          {t(aiIntro.link.label)} &rarr;
+        </MoreLink>
+        <Figure>
+          <LoadingPicture
+            key={locale}
+            alt={t(screenshot.alt)}
+            wide={{ src: `${base}.webp`, ...screenshot.wide }}
+            narrow={{ src: `${base}-sp.webp`, ...screenshot.narrow }}
+          />
+          <Caption>{t(screenshot.caption)}</Caption>
+        </Figure>
       </Container>
     </Section>
   );
