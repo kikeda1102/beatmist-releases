@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import styled from "styled-components";
 import { colors, fonts, media, spacing } from "../../styles/theme";
 import { useTranslation } from "../../i18n";
@@ -160,6 +161,12 @@ export default function Article({
   back,
 }: ArticleProps) {
   const { t } = useTranslation();
+
+  // 本文はブラウザで描くため、開いた時点では見出しへのリンクの移動先がまだない。描いたあとに移動する
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (id) document.getElementById(id)?.scrollIntoView();
+  }, []);
 
   return (
     <Page>
