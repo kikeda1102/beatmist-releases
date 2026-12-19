@@ -1,0 +1,13 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Terms from "../components/Terms";
+import { site } from "../data/content";
+import * as ja from "../data/terms/ja.md";
+import * as en from "../data/terms/en.md";
+
+const html = { ja: await ja.compiledContent(), en: await en.compiledContent() };
+---
+
+<Layout title={`${site.name} - 利用規約`} description="BeatMist の利用規約">
+  <Terms client:only="react" html={html} />
+</Layout>

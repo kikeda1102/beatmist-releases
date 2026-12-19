@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, type ReactNode } from "react";
 import styled from "styled-components";
 import { colors, fonts, media, spacing } from "../../styles/theme";
 import { useTranslation } from "../../i18n";
@@ -144,21 +144,41 @@ function Block({ block }: { block: ArticleBlock }) {
   }
 }
 
-interface ArticleProps {
+interface ShellProps {
   readonly breadcrumb: Parameters<typeof Breadcrumb>[0]["items"];
   readonly title: string;
+  readonly back: ArticleLink;
+  readonly children: ReactNode;
+}
+
+/** 読み物のページに共通する、パンくず、題名、戻るリンク */
+export function ArticleShell({ breadcrumb, title, back, children }: ShellProps) {
+  const { t } = useTranslation();
+
+  return (
+    <Page>
+      <Container>
+        <Breadcrumb items={breadcrumb} />
+        <Title>{t(title)}</Title>
+        {children}
+        <BackLink href={back.href}>&larr; {t(back.label)}</BackLink>
+      </Container>
+    </Page>
+  );
+}
+
+interface ArticleProps extends Omit<ShellProps, "children"> {
   readonly lead: string;
   readonly sections: readonly ArticleSection[];
-  readonly back: ArticleLink;
+  readonly note?: ReactNode;
 }
 
 /** 見出しと本文が並ぶ読み物のページ。文章は日本語のキーで受け取り、ここで翻訳する */
 export default function Article({
-  breadcrumb,
-  title,
   lead,
   sections,
-  back,
+  note,
+  ...shell
 }: ArticleProps) {
   const { t } = useTranslation();
 
@@ -169,21 +189,17 @@ export default function Article({
   }, []);
 
   return (
-    <Page>
-      <Container>
-        <Breadcrumb items={breadcrumb} />
-        <Title>{t(title)}</Title>
-        <Lead>{t(lead)}</Lead>
-        {sections.map((section) => (
-          <Section key={section.id} id={section.id}>
-            <SectionTitle>{t(section.title)}</SectionTitle>
-            {section.blocks.map((block, index) => (
-              <Block key={index} block={block} />
-            ))}
-          </Section>
-        ))}
-        <BackLink href={back.href}>&larr; {t(back.label)}</BackLink>
-      </Container>
-    </Page>
+    <ArticleShell {...shell}>
+      {note}
+      <Lead>{t(lead)}</Lead>
+      {sections.map((section) => (
+        <Section key={section.id} id={section.id}>
+          <SectionTitle>{t(section.title)}</SectionTitle>
+          {section.blocks.map((block, index) => (
+            <Block key={index} block={block} />
+          ))}
+        </Section>
+      ))}
+    </ArticleShell>
   );
 }

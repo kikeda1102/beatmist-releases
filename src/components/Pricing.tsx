@@ -168,6 +168,18 @@ const NoticeLink = styled.a`
   }
 `;
 
+const TermsLink = styled.a`
+  align-self: center;
+  margin-bottom: 0.75rem;
+  font-size: 0.875rem;
+  color: ${colors.textSecondary};
+  text-decoration: underline;
+
+  &:hover {
+    color: ${colors.textPrimary};
+  }
+`;
+
 const FeatureList = styled.ul`
   list-style: none;
   display: flex;
@@ -299,6 +311,11 @@ export default function Pricing() {
                     <FeatureItem key={feature}>{t(feature)}</FeatureItem>
                   ))}
                 </FeatureList>
+                {options && (
+                  <TermsLink href={pricing.termsLink.href}>
+                    {t(pricing.termsLink.label)}
+                  </TermsLink>
+                )}
                 {options && selected ? (
                   <Button href={selected.cta.href} variant="primary">
                     {t(selected.cta.label)}

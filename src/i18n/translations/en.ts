@@ -981,8 +981,8 @@ const en: Record<string, string> = {
     "Audio, waveforms, file paths, folder names and the rekordbox database are not sent.",
   "送信先と保存":
     "Recipients and storage",
-  "依頼の文や曲の情報は開発者の中継サーバー（Cloudflare）を通り、Anthropic（米国）が処理します。ライセンスの確認に使う情報は中継サーバーで確かめ、Anthropic には渡しません。中継サーバーは依頼と回答の本文を保存せず、ログにも書きません。中継サーバーが保存するのは次の情報です。現在、保存する期間は定めていません。":
-    "Your requests and track information pass through the developer's relay server (Cloudflare) and are processed by Anthropic (US). Information used to check your license is verified on the relay server and is not passed to Anthropic. The relay server does not store or log the text of requests or replies. It stores the information below. No retention period is currently set.",
+  "依頼の文や曲の情報は開発者の中継サーバー（Cloudflare）を通り、Anthropic（米国）が処理します。ライセンスの確認に使う情報は中継サーバーで確かめ、Anthropic には渡しません。中継サーバーは依頼と回答の本文を保存せず、ログにも書きません。中継サーバーが保存するのは次の情報です。AI の利用量の記録は 13 か月で削除します。":
+    "Your requests and track information pass through the developer's relay server (Cloudflare) and are processed by Anthropic (US). Information used to check your license is verified on the relay server and is not passed to Anthropic. The relay server does not store or log the text of requests or replies. It stores the information below. AI usage records are deleted after 13 months.",
   "ライセンスキーから作るハッシュ値":
     "A hash made from your license key",
   "日ごとの呼び出しの回数":
@@ -1021,6 +1021,11 @@ const en: Record<string, string> = {
     "The business name is BeatMist. The name and address of the person in charge are disclosed without delay upon request.",
   "メールアドレス: purocura@gmail.com":
     "Email: purocura@gmail.com",
+  "利用規約": "Terms of Service",
+  "BeatMist 利用規約": "BeatMist Terms of Service",
+  "最終更新日": "Last updated",
+  "制定日": "Effective date",
+  "（公開日を記入する）": "(publication date to be filled in)",
 };
 
 export default en;

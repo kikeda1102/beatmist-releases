@@ -2,6 +2,7 @@ import { TranslationProvider, useTranslation } from "../i18n";
 import Header from "./Header";
 import Footer from "./Footer";
 import Article, { type ArticleSection } from "./shared/Article";
+import LegalDate from "./shared/LegalDate";
 
 const sections: readonly ArticleSection[] = [
   {
@@ -103,7 +104,7 @@ const sections: readonly ArticleSection[] = [
       { type: "heading", text: "送信先と保存" },
       {
         type: "text",
-        text: "依頼の文や曲の情報は開発者の中継サーバー（Cloudflare）を通り、Anthropic（米国）が処理します。ライセンスの確認に使う情報は中継サーバーで確かめ、Anthropic には渡しません。中継サーバーは依頼と回答の本文を保存せず、ログにも書きません。中継サーバーが保存するのは次の情報です。現在、保存する期間は定めていません。",
+        text: "依頼の文や曲の情報は開発者の中継サーバー（Cloudflare）を通り、Anthropic（米国）が処理します。ライセンスの確認に使う情報は中継サーバーで確かめ、Anthropic には渡しません。中継サーバーは依頼と回答の本文を保存せず、ログにも書きません。中継サーバーが保存するのは次の情報です。AI の利用量の記録は 13 か月で削除します。",
       },
       {
         type: "bullets",
@@ -193,6 +194,7 @@ function PrivacyContent() {
       ]}
       title="プライバシーポリシー"
       lead="BeatMist の開発者は、デスクトップアプリ BeatMist と公式サイト beatmist.com で、利用者の情報を次のとおり取り扱います。"
+      note={<LegalDate label="制定日" />}
       sections={sections}
       back={{ label: "トップページに戻る", href: "/" }}
     />

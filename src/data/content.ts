@@ -287,6 +287,7 @@ export const pricing = {
   notice:
     "価格は税込です。月額と年額は、解約するまで自動で更新されます。",
   aiNote: "買い切りの Pro ライセンスには BeatMist AI は含まれません。",
+  termsLink: { label: "利用規約", href: "/terms" },
   noticeLink: { label: "解約やプランの切り替えについて", href: "/docs/subscription" },
 } as const;
 
@@ -406,6 +407,7 @@ export const footer = {
     { label: "インストールガイド", href: "/install-help" },
     { label: "使い方ガイド", href: "/docs/getting-started" },
     { label: "変換仕様について", href: "/docs/conversion" },
+    { label: "利用規約", href: "/terms" },
     { label: "プライバシーポリシー", href: "/privacy" },
     { label: "特定商取引法に基づく表記", href: "/tokushoho" },
   ],
