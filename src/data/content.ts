@@ -248,7 +248,7 @@ export const aiIntro = {
     alt: "BeatMist AI がタイトルをアーティスト名と曲名に分ける提案を作り、曲の一覧で変更前と変更後を確認している画面",
     caption: "提案を確認して「適用」を押すと書き換わります。",
     wide: { width: 1917, height: 844 },
-    narrow: { width: 744, height: 1257 },
+    narrow: { width: 802, height: 370 },
   },
 } as const;
 
