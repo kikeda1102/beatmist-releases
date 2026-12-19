@@ -330,8 +330,6 @@ export default function Pricing() {
           })}
         </Grid>
         <Notice>
-          {t(pricing.aiNote)}
-          <br />
           {t(pricing.notice)}{" "}
           <NoticeLink href={pricing.noticeLink.href}>
             {t(pricing.noticeLink.label)}

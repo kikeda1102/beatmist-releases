@@ -286,7 +286,6 @@ export const pricing = {
     "基本機能は無料です。大量の曲の変換や、rekordbox のプレイリストとマイタグの一括編集には、Pro ライセンスが必要です。月額と年額があり、いつでも解約できます。",
   notice:
     "価格は税込です。月額と年額は、解約するまで自動で更新されます。",
-  aiNote: "買い切りの Pro ライセンスには BeatMist AI は含まれません。",
   termsLink: { label: "利用規約", href: "/terms" },
   noticeLink: { label: "解約やプランの切り替えについて", href: "/docs/subscription" },
 } as const;

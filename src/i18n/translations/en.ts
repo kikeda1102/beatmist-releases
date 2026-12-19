@@ -777,8 +777,6 @@ const en: Record<string, string> = {
     "Split Title into Artist and Title",
   "提案を確認して「適用」を押すと書き換わります。":
     "Review the proposal, then press Apply to write the changes.",
-  "買い切りの Pro ライセンスには BeatMist AI は含まれません。":
-    "BeatMist AI is not included in the one-time Pro license.",
   "BeatMist AI（毎月 500 クレジット）":
     "BeatMist AI (500 credits per month)",
   "プライバシーポリシー":
