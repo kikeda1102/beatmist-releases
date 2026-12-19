@@ -901,8 +901,8 @@ const en: Record<string, string> = {
     "File paths and folder names",
   "rekordbox のデータベース":
     "The rekordbox database",
-  "送信先は BeatMist の中継サーバー（Cloudflare）と Anthropic（米国）です。中継サーバーは依頼と回答の本文を保存しません。":
-    "Data goes to the BeatMist relay server (Cloudflare) and to Anthropic (US). The relay server does not store the text of requests or replies.",
+  "送信先は BeatMist の中継サーバー（Cloudflare）と Anthropic（米国）です。中継サーバーは依頼と回答の本文を保存しません。ライセンスの確認に使う情報は中継サーバーで確かめ、Anthropic には渡しません。":
+    "Data goes to the BeatMist relay server (Cloudflare) and to Anthropic (US). The relay server does not store the text of requests or replies. Information used to check your license is verified on the relay server and is not passed to Anthropic.",
   "使うのをやめる":
     "Turning it off",
   "設定の「AI」で「無効にする」を押すと、送信を止めて会話を消します。":
@@ -981,8 +981,8 @@ const en: Record<string, string> = {
     "Audio, waveforms, file paths, folder names and the rekordbox database are not sent.",
   "送信先と保存":
     "Recipients and storage",
-  "送信する情報は開発者の中継サーバー（Cloudflare）を通り、Anthropic（米国）が処理します。中継サーバーは依頼と回答の本文を保存せず、ログにも書きません。中継サーバーが保存するのは次の情報です。現在、保存する期間は定めていません。":
-    "Data passes through the developer's relay server (Cloudflare) and is processed by Anthropic (US). The relay server does not store or log the text of requests or replies. It stores the information below. No retention period is currently set.",
+  "依頼の文や曲の情報は開発者の中継サーバー（Cloudflare）を通り、Anthropic（米国）が処理します。ライセンスの確認に使う情報は中継サーバーで確かめ、Anthropic には渡しません。中継サーバーは依頼と回答の本文を保存せず、ログにも書きません。中継サーバーが保存するのは次の情報です。現在、保存する期間は定めていません。":
+    "Your requests and track information pass through the developer's relay server (Cloudflare) and are processed by Anthropic (US). Information used to check your license is verified on the relay server and is not passed to Anthropic. The relay server does not store or log the text of requests or replies. It stores the information below. No retention period is currently set.",
   "ライセンスキーから作るハッシュ値":
     "A hash made from your license key",
   "日ごとの呼び出しの回数":
