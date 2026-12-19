@@ -244,7 +244,7 @@ export const aiIntro = {
   ],
   link: { label: "BeatMist AI の詳しい説明を見る", href: "/docs/ai" },
   example: {
-    request: "Title を Artist と Title に分けて",
+    request: "2 曲のタイトルをアーティスト名と曲名に分けて",
     changes: [
       { artist: "Sample Artist", title: "Night Drive" },
       { artist: "Demo Unit", title: "Blue Hour" },

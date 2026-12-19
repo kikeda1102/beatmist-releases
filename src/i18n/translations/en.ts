@@ -773,8 +773,8 @@ const en: Record<string, string> = {
     "Using it is optional. No track information is sent until you turn it on, and your audio is never sent.",
   "BeatMist AI の詳しい説明を見る":
     "Learn more about BeatMist AI",
-  "Title を Artist と Title に分けて":
-    "Split Title into Artist and Title",
+  "2 曲のタイトルをアーティスト名と曲名に分けて":
+    "Split titles into artist and track name (2 tracks)",
   "提案を確認して「適用」を押すと書き換わります。":
     "Review the proposal, then press Apply to write the changes.",
   "BeatMist AI（毎月 500 クレジット）":
@@ -789,8 +789,8 @@ const en: Record<string, string> = {
     "What you can do",
   "条件に合う曲を曲の一覧に絞り込みます":
     "Filter the track list to the tracks you describe",
-  "Title を Artist と Title に分けるなど、MP3 のタグを書き換えます":
-    "Edit MP3 tags, for example by splitting Title into Artist and Title",
+  "タイトルをアーティスト名と曲名に分けるなど、MP3 のタグを書き換えます":
+    "Edit MP3 tags, for example by splitting titles into artist and track name",
   "音声の形式を変換します":
     "Convert audio formats",
   "rekordbox のプレイリストに曲を追加したり外したりします。新しいプレイリストも作れます":
@@ -801,10 +801,18 @@ const en: Record<string, string> = {
     "Example requests:",
   "「MP3 の曲を出して」":
     "\"Show MP3 tracks\"",
-  "「Title を Artist と Title に分けて」":
-    "\"Split Title into Artist and Title\"",
+  "「タイトルをアーティスト名と曲名に分けて」":
+    "\"Split titles into artist and track name\"",
   "「AIFF に変換して」":
     "\"Convert to AIFF\"",
+  "入力欄の上には、対象の曲に当てはまる作業の候補が曲数つきで表示されます。候補を押すと、数えた曲を対象に依頼を送ります。当てはまる曲がない候補は表示されません。候補の例です。":
+    "Above the input box, BeatMist AI suggests tasks that apply to the tracks in scope, with the number of tracks. Press a suggestion to send that request for the counted tracks. A suggestion is not shown when no track applies. Example suggestions:",
+  "「CDJ-3000 で再生できない 4 曲を AIFF に変換して」（機種と変換先は設定に従います）":
+    "\"Convert the tracks that CDJ-3000 can't play to AIFF (4)\" (the player model and target format follow your settings)",
+  "「3 曲のタイトルをアーティスト名と曲名に分けて」":
+    "\"Split titles into artist and track name (3 tracks)\"",
+  "「1 曲のタイトルとアーティスト名の前後の空白を取り除いて」":
+    "\"Remove leading and trailing spaces from titles and artists (tracks: 1)\"",
   "使い始める":
     "Getting started",
   "画面の右端にある BeatMist AI のアイコンを押します。":
