@@ -101,13 +101,13 @@ const sections: readonly ArticleSection[] = [
       {
         type: "bullets",
         items: [
-          "Claude Haiku 5.5（Anthropic）: 最初に選ばれているモデルです。普通の依頼 1 回でおよそ 1 クレジットを使います",
-          "Claude Sonnet 5.5（Anthropic）: 普通の依頼 1 回で約 14 クレジットを使います",
+          "Claude Haiku 5.5（標準）: 最初に選ばれているモデルです。普通の依頼 1 回でおよそ 1 クレジットを使います",
+          "Claude Sonnet 5.5（上位モデル）: 普通の依頼 1 回で約 14 クレジットを使います",
         ],
       },
       {
         type: "text",
-        text: "入力欄の下で切り替えます。切り替えると新しい会話になります。",
+        text: "どちらも Anthropic のモデルです。入力欄の下で切り替えます。切り替えると新しい会話になります。",
       },
     ],
   },

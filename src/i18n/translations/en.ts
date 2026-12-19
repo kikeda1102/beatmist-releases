@@ -853,12 +853,12 @@ const en: Record<string, string> = {
     "Conversions: you deleted the conversion backups, or the backup location cannot be found",
   "モデルを選ぶ":
     "Choosing a model",
-  "Claude Haiku 5.5（Anthropic）: 最初に選ばれているモデルです。普通の依頼 1 回でおよそ 1 クレジットを使います":
-    "Claude Haiku 5.5 (Anthropic): selected by default. A typical request uses about 1 credit",
-  "Claude Sonnet 5.5（Anthropic）: 普通の依頼 1 回で約 14 クレジットを使います":
-    "Claude Sonnet 5.5 (Anthropic): a typical request uses about 14 credits",
-  "入力欄の下で切り替えます。切り替えると新しい会話になります。":
-    "Switch models below the input box. Switching starts a new conversation.",
+  "Claude Haiku 5.5（標準）: 最初に選ばれているモデルです。普通の依頼 1 回でおよそ 1 クレジットを使います":
+    "Claude Haiku 5.5 (Standard): selected by default. A typical request uses about 1 credit",
+  "Claude Sonnet 5.5（上位モデル）: 普通の依頼 1 回で約 14 クレジットを使います":
+    "Claude Sonnet 5.5 (Higher-tier model): a typical request uses about 14 credits",
+  "どちらも Anthropic のモデルです。入力欄の下で切り替えます。切り替えると新しい会話になります。":
+    "Both are Anthropic models. Switch below the input box. Switching starts a new conversation.",
   "使える量":
     "Usage limits",
   "使える量はクレジットで数えます。毎月 1 日（日本時間）に 500 クレジットが付与され、残りは AI のパネルの上に表示されます。年額の Pro でも毎月付与されます。":
