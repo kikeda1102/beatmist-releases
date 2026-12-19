@@ -235,6 +235,24 @@ export const faq: Faq = {
   ],
 };
 
+export const aiIntro = {
+  description: "文章で依頼して曲を整理できる、月額・年額の Pro の機能です。",
+  points: [
+    "条件に合う曲の絞り込み、MP3 のタグの書き換え、形式の変換、rekordbox のプレイリストとマイタグの編集を依頼できます。",
+    "ファイルやタグ、プレイリストは「適用」を押すまで変わりません。",
+    "使うかどうかはご自身で選べます。有効にするまで曲の情報は送信されず、有効にしたあとも音源は送信されません。",
+  ],
+  link: { label: "BeatMist AI の詳しい説明を見る", href: "/docs/ai" },
+  example: {
+    request: "Title を Artist と Title に分けて",
+    changes: [
+      { artist: "Sample Artist", title: "Night Drive" },
+      { artist: "Demo Unit", title: "Blue Hour" },
+    ],
+    caption: "提案を確認して「適用」を押すと書き換わります。",
+  },
+} as const;
+
 export const download = {
   title: "ダウンロード",
   description:
@@ -268,12 +286,14 @@ export const pricing = {
     "基本機能は無料です。大量の曲の変換や、rekordbox のプレイリストとマイタグの一括編集には、Pro ライセンスが必要です。月額と年額があり、いつでも解約できます。",
   notice:
     "価格は税込です。月額と年額は、解約するまで自動で更新されます。",
+  aiNote: "買い切りの Pro ライセンスには BeatMist AI は含まれません。",
   noticeLink: { label: "解約やプランの切り替えについて", href: "/docs/subscription" },
 } as const;
 
 const PRO_FEATURES_LIST = [
   "ファイル数無制限での一括フォーマット変換",
   "rekordboxプレイリスト・マイタグの一括編集",
+  "BeatMist AI（毎月 500 クレジット）",
   "優先サポート",
 ] as const;
 
@@ -386,6 +406,7 @@ export const footer = {
     { label: "インストールガイド", href: "/install-help" },
     { label: "使い方ガイド", href: "/docs/getting-started" },
     { label: "変換仕様について", href: "/docs/conversion" },
+    { label: "プライバシーポリシー", href: "/privacy" },
     { label: "特定商取引法に基づく表記", href: "/tokushoho" },
   ],
   community: {

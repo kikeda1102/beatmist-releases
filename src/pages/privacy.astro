@@ -1,0 +1,9 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Privacy from "../components/Privacy";
+import { site } from "../data/content";
+---
+
+<Layout title={`${site.name} - プライバシーポリシー`} description="BeatMist のプライバシーポリシー">
+  <Privacy client:only="react" />
+</Layout>

@@ -762,7 +762,265 @@ const en: Record<string, string> = {
   // docs shared
   ドキュメント一覧に戻る: "Back to Docs",
 
-  // renewal
+  // renewal,
+  "文章で依頼して曲を整理できる、月額・年額の Pro の機能です。":
+    "A Pro feature (monthly or yearly) that organizes your tracks from requests written in plain language.",
+  "条件に合う曲の絞り込み、MP3 のタグの書き換え、形式の変換、rekordbox のプレイリストとマイタグの編集を依頼できます。":
+    "Ask it to filter tracks, edit MP3 tags, convert formats, and edit rekordbox playlists and My Tags.",
+  "ファイルやタグ、プレイリストは「適用」を押すまで変わりません。":
+    "Files, tags and playlists do not change until you press Apply.",
+  "使うかどうかはご自身で選べます。有効にするまで曲の情報は送信されず、有効にしたあとも音源は送信されません。":
+    "Using it is optional. No track information is sent until you turn it on, and your audio is never sent.",
+  "BeatMist AI の詳しい説明を見る":
+    "Learn more about BeatMist AI",
+  "Title を Artist と Title に分けて":
+    "Split Title into Artist and Title",
+  "提案を確認して「適用」を押すと書き換わります。":
+    "Review the proposal, then press Apply to write the changes.",
+  "買い切りの Pro ライセンスには BeatMist AI は含まれません。":
+    "BeatMist AI is not included in the one-time Pro license.",
+  "BeatMist AI（毎月 500 クレジット）":
+    "BeatMist AI (500 credits per month)",
+  "プライバシーポリシー":
+    "Privacy Policy",
+  "文章で依頼して曲を整理する BeatMist AI の使い方、元に戻せる範囲、使える量、送信する情報を説明します。":
+    "How to use BeatMist AI, what can be undone, usage limits, and what is sent.",
+  "BeatMist AI は文章で依頼して曲を整理する機能です。月額・年額の Pro でご利用いただけます。使うかどうかはご自身で選べます。有効にするまで曲の情報は送信されません。":
+    "BeatMist AI organizes your tracks from requests written in plain language. It is available with a monthly or yearly Pro subscription. Using it is optional. No track information is sent until you turn it on.",
+  "できること":
+    "What you can do",
+  "条件に合う曲を曲の一覧に絞り込みます":
+    "Filter the track list to the tracks you describe",
+  "Title を Artist と Title に分けるなど、MP3 のタグを書き換えます":
+    "Edit MP3 tags, for example by splitting Title into Artist and Title",
+  "音声の形式を変換します":
+    "Convert audio formats",
+  "rekordbox のプレイリストに曲を追加したり外したりします。新しいプレイリストも作れます":
+    "Add tracks to or remove them from rekordbox playlists, and create new playlists",
+  "rekordbox のマイタグを付けたり外したりします。新しいマイタグも作れます":
+    "Add or remove rekordbox My Tags, and create new ones",
+  "依頼の例です。":
+    "Example requests:",
+  "「MP3 の曲を出して」":
+    "\"Show MP3 tracks\"",
+  "「Title を Artist と Title に分けて」":
+    "\"Split Title into Artist and Title\"",
+  "「AIFF に変換して」":
+    "\"Convert to AIFF\"",
+  "使い始める":
+    "Getting started",
+  "画面の右端にある BeatMist AI のアイコンを押します。":
+    "Click the BeatMist AI icon on the right edge of the window.",
+  "送信する情報と送信先を確認して、「有効にする」を押します。":
+    "Review what is sent and where it goes, then click the button to enable it.",
+  "下の欄に依頼を入力して送信します。":
+    "Type a request in the box at the bottom and send it.",
+  "曲を選んでから依頼すると、選んだ曲が対象になります。曲を選んでいないときは表示している曲が対象です。対象の曲数は入力欄の上に表示されます。":
+    "If you select tracks first, the request applies to them. Otherwise it applies to the tracks shown in the list. The number of tracks in scope is shown above the box.",
+  "変更を確認して適用する":
+    "Review and apply changes",
+  "ファイルやタグ、プレイリストは「適用」を押すまで変わりません。提案は曲の一覧に表示されます。対象から外す曲はチェックを外してください。タグの新しい値はその場で修正できます。":
+    "Files, tags and playlists do not change until you press Apply. The proposal appears in the track list. Uncheck any track you want to leave out. You can edit new tag values in place.",
+  "タグを書き換えられるのは MP3 だけです。対象の項目は Title、Artist、アルバム、ジャンル、キー、コメントです":
+    "Tags can be edited in MP3 files only. The editable fields are Title, Artist, Album, Genre, Key and Comment",
+  "書き換えたタグを rekordbox に反映するには、rekordbox でタグを再読み込みしてください":
+    "To show edited tags in rekordbox, reload the tags in rekordbox",
+  "プレイリストとマイタグの変更は、設定で rekordbox との同期をオンにして、rekordbox を終了してから適用してください":
+    "To apply playlist and My Tag changes, turn on rekordbox sync in Settings and quit rekordbox first",
+  "AI が曲のファイル、プレイリストそのもの、マイタグそのものを削除することはありません":
+    "The AI never deletes track files, playlists or My Tags",
+  "変換では、rekordbox が起動しているときの警告、空き容量の確認、進捗の表示、キャンセルが手動の変換と同じように働きます。":
+    "For conversions, the rekordbox warning, the disk space check, progress and cancel work the same way as in manual conversion.",
+  "元に戻す":
+    "Undo",
+  "AI のパネルの「変更の履歴」で、適用した変更を元に戻せます。":
+    "You can undo applied changes from \"Change history\" in the AI panel.",
+  "タグ: 書き換えた項目を元の値に戻します。適用のあとに別の変更があった曲は、戻す前に確認します。曲の編集履歴から 1 曲ずつ戻すこともできます":
+    "Tags: edited fields return to their previous values. If a track changed after you applied, you are asked to confirm first. You can also undo one track at a time from its edit history",
+  "変換: 変換前のファイルに戻します。すでに変換していた曲は、最初の変換の前まで戻ります":
+    "Conversions: the original files are restored. A track that had already been converted goes back to its state before the first conversion",
+  "プレイリストとマイタグ: 追加や削除を取り消します。AI が作ったプレイリストとマイタグは残ります。取り消すときも、rekordbox との同期をオンにして rekordbox を終了してください":
+    "Playlists and My Tags: additions and removals are reversed. Playlists and My Tags created by the AI are kept. Turn on rekordbox sync and quit rekordbox to undo as well",
+  "次の場合は元に戻せません。":
+    "Changes cannot be undone in these cases:",
+  "タグ: 曲を移動した場合や、ファイルが見つからない場合":
+    "Tags: the track was moved or the file cannot be found",
+  "タグ: 変換や修復などで音声が変わった場合（変換や修復を元に戻すと、タグも戻せます）":
+    "Tags: the audio changed through conversion or repair (undo the conversion or repair first)",
+  "タグ: 設定の「バックアップ」で編集履歴を削除した場合":
+    "Tags: you deleted the edit history in Backup in Settings",
+  "変換: 変換のバックアップを削除した場合や、バックアップの保存先が見つからない場合":
+    "Conversions: you deleted the conversion backups, or the backup location cannot be found",
+  "モデルを選ぶ":
+    "Choosing a model",
+  "Claude Haiku 5.5（Anthropic）: 最初に選ばれているモデルです。普通の依頼 1 回でおよそ 1 クレジットを使います":
+    "Claude Haiku 5.5 (Anthropic): selected by default. A typical request uses about 1 credit",
+  "Claude Sonnet 5.5（Anthropic）: 普通の依頼 1 回で約 14 クレジットを使います":
+    "Claude Sonnet 5.5 (Anthropic): a typical request uses about 14 credits",
+  "入力欄の下で切り替えます。切り替えると新しい会話になります。":
+    "Switch models below the input box. Switching starts a new conversation.",
+  "使える量":
+    "Usage limits",
+  "使える量はクレジットで数えます。毎月 1 日（日本時間）に 500 クレジットが付与され、残りは AI のパネルの上に表示されます。年額の Pro でも毎月付与されます。":
+    "Usage is counted in credits. You receive 500 credits on the 1st of each month (Japan time), and the remaining amount is shown at the top of the AI panel. Yearly Pro also receives credits monthly.",
+  "使う量は、依頼の内容と選んだモデルによって変わります":
+    "The amount used depends on the request and the model",
+  "応答を受け取れなかった場合も、クレジットを使うことがあります":
+    "Credits may be used even if you do not receive a reply",
+  "使わなかったクレジットは翌月に繰り越されません":
+    "Unused credits do not carry over",
+  "追加で購入することはできません":
+    "Additional credits cannot be purchased",
+  "1 日に呼び出せる回数にも上限があります":
+    "There is also a daily limit on the number of model calls",
+  "使えるプラン":
+    "Plans",
+  "月額・年額の Pro でご利用いただけます。買い切りの Pro ライセンスには BeatMist AI は含まれません。":
+    "BeatMist AI requires a monthly or yearly Pro subscription. It is not included in the one-time Pro license.",
+  "買い切りの Pro ライセンスを使っているアプリで月額・年額のキーに替えるには、設定の「ライセンス」で「ライセンスキーを変更」を選びます。月額・年額の期間が終わると、元の買い切りのライセンスに戻ります。":
+    "To switch an app that uses a one-time Pro license to a subscription key, choose \"Change license key\" in License in Settings. When the subscription period ends, the app goes back to your one-time license.",
+  "送信する情報と送信しない情報":
+    "What is sent and what is not",
+  "依頼の内容に応じて、次の情報を送信します。":
+    "Depending on your request, the following is sent:",
+  "依頼の文と会話":
+    "Your requests and the conversation",
+  "曲の Title、Artist、アルバム、ジャンル、コメント、BPM、キー、長さ、形式、ビットレート、サンプルレート、ビット深度、追加した日時、変換済みかどうか":
+    "Track title, artist, album, genre, comment, BPM, key, length, format, bitrate, sample rate, bit depth, date added, and whether it was converted",
+  "Title がない曲のファイル名（拡張子とフォルダの名前は含みません）":
+    "The file name of tracks without a title (without extension or folder names)",
+  "診断の結果、プレイリストとマイタグの名前、CDJ の機種":
+    "Diagnostic results, playlist and My Tag names, and your CDJ model",
+  "ライセンスの確認に使う情報（ライセンスキー、有効期限、購入を識別する ID）":
+    "Information used to check your license (license key, expiry date, and IDs that identify your purchase)",
+  "次の情報は送信しません。":
+    "The following is not sent:",
+  "音源と波形":
+    "Audio and waveforms",
+  "ファイルのパスとフォルダ名":
+    "File paths and folder names",
+  "rekordbox のデータベース":
+    "The rekordbox database",
+  "送信先は BeatMist の中継サーバー（Cloudflare）と Anthropic（米国）です。中継サーバーは依頼と回答の本文を保存しません。":
+    "Data goes to the BeatMist relay server (Cloudflare) and to Anthropic (US). The relay server does not store the text of requests or replies.",
+  "使うのをやめる":
+    "Turning it off",
+  "設定の「AI」で「無効にする」を押すと、送信を止めて会話を消します。":
+    "Click \"Turn off\" in AI in Settings. BeatMist stops sending data and clears the conversation.",
+  "うまくいかないとき":
+    "Troubleshooting",
+  "インターネットに接続できないとき: 接続を確認してから、もう一度送信してください":
+    "You are offline: check your connection and send the request again",
+  "ライセンスを確認できないとき: 設定の「ライセンス」を確認してください":
+    "Your license cannot be verified: check License in Settings",
+  "クレジットを使い切ったとき: 次の 1 日（日本時間）の付与をお待ちください":
+    "You have used all your credits: wait for the next grant on the 1st (Japan time)",
+  "1 日の上限に達したとき: 日本時間の 0 時を過ぎてから、もう一度送信してください":
+    "You reached the daily limit: send the request after midnight Japan time",
+  "応答を受け取れないとき: 時間をおいてから、もう一度送信してください":
+    "No response from the AI: try again later",
+  "会話が長くなったとき: 新しい会話を始めてください":
+    "The conversation is too long: start a new one",
+  "回答の正確さについて":
+    "About accuracy",
+  "AI の回答や提案には誤りがある場合があります。適用する前に内容を確認してください。":
+    "AI replies and proposals can be wrong. Review them before you apply them.",
+  "BeatMist の開発者は、デスクトップアプリ BeatMist と公式サイト beatmist.com で、利用者の情報を次のとおり取り扱います。":
+    "The developer of BeatMist handles your information in the BeatMist desktop app and on the official website beatmist.com as follows.",
+  "取り扱う情報と使う目的":
+    "Information we handle and why",
+  "ライセンスの認証":
+    "License activation",
+  "Pro ライセンスを有効化すると、アプリはライセンスキーと端末の識別情報を、ライセンス管理サービスの Keygen に送信します。端末の識別情報は、コンピュータ名、OS、CPU の種類、MAC アドレスなどから作るハッシュ値です。ライセンスの状態を確かめるため、有効化したあともアプリは定期的に通信します。Free プランではこの通信を行いません。":
+    "When you activate a Pro license, the app sends the license key and a device identifier to Keygen, a license management service. The identifier is a hash made from information such as the computer name, OS, CPU type and MAC address. The app keeps checking the license status periodically after activation. The Free plan does not make this connection.",
+  "購入と支払い":
+    "Purchase and payment",
+  "メールアドレスと支払いの情報は、決済サービスの Stripe が取り扱います。開発者はカード番号を受け取りません":
+    "Stripe, a payment service, handles your email address and payment details. The developer does not receive your card number",
+  "開発者は Stripe の管理画面で、購入者のメールアドレスと購入の内容を確認できます":
+    "The developer can see purchasers' email addresses and purchase details in the Stripe dashboard",
+  "Keygen に登録するライセンスは、Stripe の購入を識別する ID と結びつけます。メールアドレスは登録しません":
+    "Licenses registered with Keygen are linked to IDs that identify the Stripe purchase. Email addresses are not registered",
+  "ライセンスキーは、メール送信サービスの Resend を使って送信します":
+    "License keys are emailed using Resend, an email delivery service",
+  "再送のページに入力されたメールアドレスは、Stripe の購入履歴の検索と、キーの送信に使います。回数を制限するため、接続元の IP アドレスとメールアドレスのハッシュ値を Cloudflare に保存します。IP アドレスは約 1 時間、ハッシュ値は約 10 分で消えます。":
+    "The email address entered on the resend page is used to search Stripe purchase records and to send the key. To limit the number of requests, your IP address and a hash of the email address are stored with Cloudflare. The IP address is removed after about 1 hour and the hash after about 10 minutes.",
+  "お名前、メールアドレス、お問い合わせの内容は、開発者が運営する受付のサーバー（Cloudflare）を通り、開発者にメールで届きます。回答とサポートに使います。受付のサーバーは入力された内容を保存しません。届いたメールは開発者のメールボックスに残ります。":
+    "Your name, email address and message pass through a server run by the developer (on Cloudflare) and reach the developer by email. They are used to reply and provide support. The server does not store what you enter. The email remains in the developer's mailbox.",
+  "迷惑な送信を防ぐため、Cloudflare Turnstile で確認し、接続元の IP アドレスをハッシュにして送信の回数を数えます。回数の記録は数日で削除します。":
+    "To prevent abuse, submissions are checked with Cloudflare Turnstile and counted using a hash of your IP address. The counts are deleted within a few days.",
+  "アプリのアップデートの確認":
+    "App update checks",
+  "アプリは起動したあとと定期的に、新しいバージョンがあるかを GitHub に確認し、ある場合は自動でダウンロードします。":
+    "After startup and periodically, the app checks GitHub for a new version and downloads it automatically if one exists.",
+  "アプリには、アクセス解析や不具合の情報を自動で送信する仕組みを入れていません。":
+    "The app does not include analytics or automatic crash reporting.",
+  "公式サイトでの取り扱い":
+    "On the official website",
+  "公式サイトは Cloudflare で公開しています。閲覧の状況を把握するために Cloudflare Web Analytics を使っています。Cloudflare の説明によると、このサービスは利用状況の計測に Cookie や localStorage を使いません。":
+    "The website is hosted on Cloudflare. We use Cloudflare Web Analytics to understand how it is viewed. According to Cloudflare, this service does not use cookies or localStorage to collect usage metrics.",
+  "Cloudflare Web Analytics の説明":
+    "About Cloudflare Web Analytics",
+  "ページを表示すると、次の事業者からファイルを読み込むことがあります。その際、IP アドレスやブラウザの情報がそれぞれの事業者に送信されます。":
+    "Displaying pages may load files from the following providers. Your IP address and browser information are sent to each of them.",
+  "Google（Google Fonts の書体）":
+    "Google (Google Fonts)",
+  "X（ユーザーの声に表示する画像と動画）":
+    "X (images and videos in the user voices section)",
+  "Cloudflare（フォームの確認に使う Turnstile）":
+    "Cloudflare (Turnstile, used to verify forms)",
+  "GitHub（アプリのダウンロード）":
+    "GitHub (app downloads)",
+  "BeatMist AI は任意の機能です。有効にした場合に限り、次の情報を送信します。":
+    "BeatMist AI is optional. The following is sent only if you turn it on.",
+  "診断の結果（WAV のヘッダーの状態を含みます）、プレイリストとマイタグの名前、CDJ の機種":
+    "Diagnostic results (including WAV header status), playlist and My Tag names, and your CDJ model",
+  "ライセンスの確認に使う署名付きのファイル。ライセンスキー、有効期限、状態、Stripe の購入を識別する ID が含まれます。残りのクレジットを表示するときにも送信します":
+    "A signed license file used to check your license. It contains the license key, expiry date, status and IDs that identify the Stripe purchase. It is also sent to show your remaining credits",
+  "音源、波形、ファイルのパス、フォルダ名、rekordbox のデータベースは送信しません。":
+    "Audio, waveforms, file paths, folder names and the rekordbox database are not sent.",
+  "送信先と保存":
+    "Recipients and storage",
+  "送信する情報は開発者の中継サーバー（Cloudflare）を通り、Anthropic（米国）が処理します。中継サーバーは依頼と回答の本文を保存せず、ログにも書きません。中継サーバーが保存するのは次の情報です。現在、保存する期間は定めていません。":
+    "Data passes through the developer's relay server (Cloudflare) and is processed by Anthropic (US). The relay server does not store or log the text of requests or replies. It stores the information below. No retention period is currently set.",
+  "ライセンスキーから作るハッシュ値":
+    "A hash made from your license key",
+  "日ごとの呼び出しの回数":
+    "The number of calls per day",
+  "月ごとのトークン数と使ったクレジット":
+    "Token counts and credits used per month",
+  "Anthropic は、API で受け取った情報を初期設定では学習に使わず、通常は 30 日以内に削除します。利用規約の違反が疑われる場合などは、より長く保存します。":
+    "By default, Anthropic does not use data received through its API for training and normally deletes it within 30 days. It may keep it longer, for example when a violation of its usage policy is suspected.",
+  "Anthropic の学習の扱い":
+    "Anthropic: use of data for training",
+  "Anthropic の保存期間":
+    "Anthropic: data retention",
+  "曲の情報に含まれる個人の情報":
+    "Personal information in track data",
+  "曲の情報やコメントに個人の名前などを書いている場合は、その内容も送信されます。送信したくない場合は BeatMist AI を有効にしないでください。":
+    "If your track information or comments contain personal names or similar details, they are sent too. If you do not want that, do not turn on BeatMist AI.",
+  "利用をやめる方法":
+    "How to stop using it",
+  "設定の「AI」で無効にすると、送信を止めて会話を消します。中継サーバーに残る利用量の記録の削除を希望する場合は、お問い合わせフォームからご連絡ください。":
+    "Turn it off in AI in Settings to stop sending data and clear the conversation. To request deletion of the usage records on the relay server, contact us through the contact form.",
+  "第三者への提供":
+    "Sharing with third parties",
+  "このページに書いた事業者への送信と、法令に基づく場合を除いて、開発者は利用者の個人情報を第三者に提供しません。このページに書いた事業者には、米国など日本国外の事業者が含まれます。":
+    "Except for sending data to the providers named on this page and cases required by law, the developer does not provide your personal information to third parties. These providers include companies outside Japan, such as in the United States.",
+  "開示、訂正、削除の請求":
+    "Access, correction and deletion requests",
+  "ご自身の情報の開示、訂正、削除を希望する場合は、お問い合わせフォームからご連絡ください。法令に従って対応します。":
+    "To request access to, correction of or deletion of your information, contact us through the contact form. We respond in accordance with applicable law.",
+  "このポリシーの変更":
+    "Changes to this policy",
+  "内容を変更する場合は、このページでお知らせします。":
+    "We will announce changes on this page.",
+  "事業者とお問い合わせ先":
+    "Business operator and contact",
+  "事業者の名称は BeatMist です。運営統括責任者の氏名と所在地は、請求があった場合に遅滞なく開示します。":
+    "The business name is BeatMist. The name and address of the person in charge are disclosed without delay upon request.",
+  "メールアドレス: purocura@gmail.com":
+    "Email: purocura@gmail.com",
 };
 
 export default en;

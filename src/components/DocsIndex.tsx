@@ -121,6 +121,12 @@ const docPages = [
       "ファイル変換やrekordboxプレイリスト・マイタグの操作をrekordboxデータベースに自動反映する機能について説明します。",
   },
   {
+    href: "/docs/ai",
+    title: "BeatMist AI",
+    description:
+      "文章で依頼して曲を整理する BeatMist AI の使い方、元に戻せる範囲、使える量、送信する情報を説明します。",
+  },
+  {
     href: "/docs/subscription",
     title: "サブスクリプションについて",
     description:

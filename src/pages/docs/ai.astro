@@ -1,0 +1,12 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import AiHelp from "../../components/AiHelp";
+import { site } from "../../data/content";
+---
+
+<Layout
+  title={`${site.name} - BeatMist AI`}
+  description="BeatMist AI の使い方、元に戻せる範囲、使える量、送信する情報について"
+>
+  <AiHelp client:only="react" />
+</Layout>

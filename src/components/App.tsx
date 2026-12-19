@@ -8,6 +8,7 @@ import Highlights from "./Highlights";
 import UserVoices from "./UserVoices";
 import Download from "./Download";
 import ReleaseNotes from "./ReleaseNotes";
+import AiIntro from "./AiIntro";
 import Pricing from "./Pricing";
 import Faq from "./Faq";
 import Contact from "./Contact";
@@ -60,6 +61,7 @@ export default function App() {
         <Highlights />
         <Features />
         {displayUserVoices && <UserVoices />}
+        <AiIntro />
         <Pricing />
         <Download />
         <Faq />
