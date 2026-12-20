@@ -179,7 +179,7 @@ const sections: readonly ArticleSection[] = [
       },
       {
         type: "text",
-        text: "送信先は BeatMist の中継サーバー（Cloudflare）と Anthropic（米国）です。中継サーバーは依頼と回答の本文を保存しません。ライセンスの確認に使う情報は中継サーバーで確かめ、Anthropic には渡しません。",
+        text: "送信先は BeatMist の中継サーバーと Anthropic（米国）です。中継サーバーは依頼と回答の本文を保存しません。ライセンスの確認に使う情報は中継サーバーで確かめ、Anthropic には渡しません。",
       },
       { type: "link", link: { label: "プライバシーポリシー", href: "/privacy#ai" } },
     ],

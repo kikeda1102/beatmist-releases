@@ -911,8 +911,8 @@ const en: Record<string, string> = {
     "File paths and folder names",
   "rekordbox のデータベース":
     "The rekordbox database",
-  "送信先は BeatMist の中継サーバー（Cloudflare）と Anthropic（米国）です。中継サーバーは依頼と回答の本文を保存しません。ライセンスの確認に使う情報は中継サーバーで確かめ、Anthropic には渡しません。":
-    "Data goes to the BeatMist relay server (Cloudflare) and to Anthropic (US). The relay server does not store the text of requests or replies. Information used to check your license is verified on the relay server and is not passed to Anthropic.",
+  "送信先は BeatMist の中継サーバーと Anthropic（米国）です。中継サーバーは依頼と回答の本文を保存しません。ライセンスの確認に使う情報は中継サーバーで確かめ、Anthropic には渡しません。":
+    "Data goes to the BeatMist relay server and to Anthropic (US). The relay server does not store the text of requests or replies. Information used to check your license is verified on the relay server and is not passed to Anthropic.",
   "使うのをやめる":
     "Turning it off",
   "設定の「AI」で「無効にする」を押すと、送信を止めて会話を消します。":
